@@ -160,7 +160,73 @@ export function calculateKundali({ name = 'Seeker', date, time = '12:00', lat = 
   const moonObj = planets[1];
   const sunObj = planets[0];
   const moonSid = norm360(moonTrop - ayanamsha);
+  const sunSid = norm360(sunTrop - ayanamsha);
   const moonNak = getNakInfo(moonSid);
+
+  // Navamsha (D-9)
+  const navSign = (lonSid) => Math.floor((lonSid * 9) / 30) % 12;
+  const navLagnaIdx = navSign(lagnaSid);
+  const navHouses = Array.from({ length: 12 }, (_, h) => {
+    const sIdx = (navLagnaIdx + h) % 12;
+    return { house: h + 1, signNum: sIdx + 1, sign: SIGNS[sIdx], planets: [] };
+  });
+  rawPlanets.forEach((p) => {
+    const sid = norm360(p.trop - ayanamsha);
+    const nIdx = navSign(sid);
+    navHouses[(nIdx - navLagnaIdx + 12) % 12].planets.push(p.code);
+  });
+
+  // Avkahada Chakra & Panchang
+  const SIGN_LORDS = ['Mars', 'Venus', 'Mercury', 'Moon', 'Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Saturn', 'Jupiter'];
+  const VARNA = ['Kshatriya', 'Vaishya', 'Shudra', 'Brahmin'];
+  const GANA = ['Deva', 'Manushya', 'Rakshasa'];
+  const NADI = ['Adi', 'Madhya', 'Antya'];
+  const PAYA = ['Gold', 'Silver', 'Copper', 'Iron'];
+  const TITHIS = ['Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami', 'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi', 'Purnima / Amavasya'];
+  const tithiAngle = norm360(moonSid - sunSid);
+  const tithiNum = Math.floor(tithiAngle / 12) + 1;
+  const paksha = tithiNum <= 15 ? 'Shukla' : 'Krishna';
+  const tithiName = TITHIS[(tithiNum - 1) % 15];
+
+  const avkahada = {
+    lagnaLord: SIGN_LORDS[lagnaIdx],
+    rashiLord: SIGN_LORDS[moonObj.signNum - 1],
+    varna: VARNA[(moonObj.signNum - 1) % 4],
+    gana: GANA[moonNak.idx % 3],
+    nadi: NADI[moonNak.idx % 3],
+    paya: PAYA[moonNak.idx % 4],
+    vasya: moonObj.signNum <= 2 ? 'Chatushpada' : 'Manava',
+    yoni: ['Ashwa', 'Gaja', 'Mesha', 'Sarpa', 'Shwan', 'Marjara', 'Mushaka'][moonNak.idx % 7],
+    tithi: tithiName,
+    paksha
+  };
+
+  // Dosha Analysis (Manglik & Kalsarpa)
+  const marsHouse = planets[2].house;
+  const marsFromMoon = ((planets[2].signNum - moonObj.signNum + 12) % 12) + 1;
+  const manglikHouses = [1, 2, 4, 7, 8, 12];
+  const manglikPresent = manglikHouses.includes(marsHouse) || manglikHouses.includes(marsFromMoon);
+
+  const rahuSid = norm360(rahuTrop - ayanamsha);
+  const ketuSid = norm360(ketuTrop - ayanamsha);
+  const arcRK = norm360(ketuSid - rahuSid);
+  const sevenSid = rawPlanets.slice(0, 7).map((p) => norm360(p.trop - ayanamsha));
+  const allInOneSide = sevenSid.every((s) => norm360(s - rahuSid) <= arcRK) || sevenSid.every((s) => norm360(s - rahuSid) >= arcRK);
+
+  const doshas = {
+    manglik: {
+      present: manglikPresent,
+      summary: manglikPresent
+        ? `Mars is in House ${marsHouse} from Lagna and House ${marsFromMoon} from Moon.`
+        : `Mars is in House ${marsHouse} from Lagna and House ${marsFromMoon} from Moon (No Mangal Dosha).`
+    },
+    kalsarpa: {
+      present: allInOneSide,
+      summary: allInOneSide
+        ? 'All seven classical planets fall on one side of the Rahu–Ketu axis.'
+        : 'Planets are distributed on both sides of the Rahu–Ketu axis (Free from Kalsarpa Yoga).'
+    }
+  };
 
   const startLordIdx = moonNak.idx % 9;
   const fracLeft = 1 - moonNak.rem / moonNak.span;
@@ -168,11 +234,21 @@ export function calculateKundali({ name = 'Seeker', date, time = '12:00', lat = 
   let cursorYear = birthYear;
   const dashas = [];
   for (let i = 0; i < 9; i++) {
-    const dItem = DASHA_ORDER[(startLordIdx + i) % 9];
+    const mIdx = (startLordIdx + i) % 9;
+    const dItem = DASHA_ORDER[mIdx];
     const dur = i === 0 ? +(dItem.years * fracLeft).toFixed(1) : dItem.years;
     const startY = Math.round(cursorYear);
+    let subCursor = cursorYear;
+    const antardashas = [];
+    for (let j = 0; j < 9; j++) {
+      const aItem = DASHA_ORDER[(mIdx + j) % 9];
+      const aDur = +(dur * (aItem.years / 120)).toFixed(2);
+      const aStart = Math.round(subCursor);
+      subCursor += aDur;
+      antardashas.push({ lord: aItem.lord, startYear: aStart, endYear: Math.round(subCursor), years: aDur });
+    }
     cursorYear += dur;
-    dashas.push({ lord: dItem.lord, startYear: startY, endYear: Math.round(cursorYear), years: dur });
+    dashas.push({ lord: dItem.lord, startYear: startY, endYear: Math.round(cursorYear), years: dur, antardashas });
   }
 
   return {
@@ -184,6 +260,9 @@ export function calculateKundali({ name = 'Seeker', date, time = '12:00', lat = 
     nakshatra: { name: moonNak.name, pada: moonNak.pada, lord: moonNak.lord },
     planets,
     houses,
+    navamsha: { houses: navHouses },
+    avkahada,
+    doshas,
     dashas
   };
 }

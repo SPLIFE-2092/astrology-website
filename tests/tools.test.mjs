@@ -63,6 +63,11 @@ test('Kundali Engine: AstroSage reference parity (1992-02-13 04:15 Arrah)', () =
   assert.equal(res.moon.signNum, 2);  // Taurus
   assert.equal(res.sun.signNum, 10);  // Capricorn
   assert.equal(res.nakshatra.name, 'Rohini');
+  assert.equal(res.navamsha.houses.length, 12);
+  assert.ok(res.avkahada.gana && res.avkahada.nadi && res.avkahada.tithi);
+  assert.equal(typeof res.doshas.manglik.present, 'boolean');
+  assert.equal(typeof res.doshas.kalsarpa.present, 'boolean');
+  assert.equal(res.dashas[0].antardashas.length, 9);
 });
 
 test('Tarot Draw: draws requested count with upright/reversed orientation', () => {

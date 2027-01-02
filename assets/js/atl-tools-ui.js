@@ -70,15 +70,34 @@ async function init() {
             ${renderNorthIndianSVG(res.houses)}
           </div>
           <div class="atl-card-box">
-            <h3>Core Details — ${res.name}</h3>
-            <p><strong>Lagna (Ascendant):</strong> ${res.lagna.sign} (${res.lagna.deg}°)</p>
-            <p><strong>Moon Sign (Rashi):</strong> ${res.moon.sign} (${res.moon.deg}°)</p>
+            <h3 style="text-align:center;margin-bottom:12px;">Navamsha Chart (D-9)</h3>
+            ${renderNorthIndianSVG(res.navamsha.houses)}
+          </div>
+        </div>
+        <div class="atl-grid-2">
+          <div class="atl-card-box">
+            <h3>Core Details &amp; Avkahada Chakra — ${res.name}</h3>
+            <p><strong>Lagna (Ascendant):</strong> ${res.lagna.sign} (${res.lagna.deg}°) &bull; Lord: ${res.avkahada.lagnaLord}</p>
+            <p><strong>Moon Sign (Rashi):</strong> ${res.moon.sign} (${res.moon.deg}°) &bull; Lord: ${res.avkahada.rashiLord}</p>
             <p><strong>Sun Sign:</strong> ${res.sun.sign} (${res.sun.deg}°)</p>
             <p><strong>Nakshatra:</strong> ${res.nakshatra.name} (Pada ${res.nakshatra.pada}, Lord: ${res.nakshatra.lord})</p>
-            <h4 style="color:#d9b877;margin-top:16px;">Vimshottari Mahadasha Timeline</h4>
-            <ul style="padding-left:18px;margin:0;">
-              ${res.dashas.map((d) => `<li><strong>${d.lord}</strong>: ${d.startYear} – ${d.endYear} (${d.years} yrs)</li>`).join('')}
-            </ul>
+            <p><strong>Panchang:</strong> ${res.avkahada.paksha} ${res.avkahada.tithi}</p>
+            <p><strong>Avkahada:</strong> Varna: ${res.avkahada.varna} &bull; Gana: ${res.avkahada.gana} &bull; Nadi: ${res.avkahada.nadi} &bull; Paya: ${res.avkahada.paya} &bull; Yoni: ${res.avkahada.yoni}</p>
+          </div>
+          <div class="atl-card-box">
+            <h3>Dosha Analysis</h3>
+            <p><strong>Manglik / Mangal Dosha:</strong> ${res.doshas.manglik.present ? 'Present' : 'Not Present'} — ${res.doshas.manglik.summary}</p>
+            <p><strong>Kalsarpa Dosha:</strong> ${res.doshas.kalsarpa.present ? 'Present' : 'Not Present'} — ${res.doshas.kalsarpa.summary}</p>
+            <h4 style="color:#d9b877;margin-top:16px;">Vimshottari Mahadasha &amp; Antardasha</h4>
+            <div style="max-height:220px;overflow-y:auto;">
+              ${res.dashas.map((d) => `
+                <details style="margin-bottom:6px;">
+                  <summary style="cursor:pointer;"><strong>${d.lord}</strong>: ${d.startYear} – ${d.endYear} (${d.years} yrs)</summary>
+                  <ul style="padding-left:18px;margin:4px 0;font-size:0.9rem;">
+                    ${d.antardashas.map((a) => `<li>${d.lord} / ${a.lord}: ${a.startYear} – ${a.endYear}</li>`).join('')}
+                  </ul>
+                </details>`).join('')}
+            </div>
           </div>
         </div>
         <div class="atl-card-box" style="margin-top:20px;overflow-x:auto;">
