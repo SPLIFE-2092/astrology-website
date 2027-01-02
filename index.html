@@ -570,49 +570,47 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
   }
   function pol(cx, cy, r, a) { return [(cx + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)]; }
 
-  /* Five major-arcana faces, drawn as plain geometry: stars, circles, pillars, rays. */
+  /* Five custom Sanatan / Vedic SVG cards: Panchang, Muhurta, Disha Compass, Kalash/Diya, Kundali Chart. */
   var DECK = [
-    { n: 'II', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[0].title : 'Aaj Ka Panchang'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[0].line : 'Daily Vedic Panchang'; },
+    { n: 'I', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[0].title : 'Aaj Ka Panchang'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[0].line : 'Daily Vedic Panchang'; },
       art: function () {
-        return '<rect x="30" y="78" width="24" height="180" fill="' + INK + '"/><rect x="25" y="70" width="34" height="9" fill="' + INK + '"/><rect x="25" y="256" width="34" height="9" fill="' + INK + '"/>' +
-          '<rect x="146" y="78" width="24" height="180" fill="' + GOLD + '"/><rect x="141" y="70" width="34" height="9" fill="' + GOLD + '"/><rect x="141" y="256" width="34" height="9" fill="' + GOLD + '"/>' +
-          '<path d="M68 256V160a32 32 0 0 1 64 0V256"/><circle cx="100" cy="204" r="21"/><path d="M100 183v42M79 204h42"/>' +
-          '<circle cx="100" cy="98" r="18" fill="' + GOLD + '" stroke="none"/><circle cx="108" cy="93" r="15" fill="' + IV + '" stroke="none"/>';
+        return '<circle cx="100" cy="145" r="64" stroke="' + GL + '" stroke-width=".9"/>' +
+          '<circle cx="100" cy="145" r="36" fill="' + GOLD + '"/>' +
+          '<circle cx="114" cy="136" r="24" fill="' + IV + '" stroke="none"/>' +
+          '<circle cx="100" cy="145" r="76" stroke-dasharray="3 5"/>' +
+          '<path d="M100 60v14M100 216v14M20 145h14M166 145h14"/>' +
+          '<path d="M44 248h112M62 262h76" stroke="' + GL + '"/>';
       } },
-    { n: 'X', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[1].title : 'Shubh Muhurta'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[1].line : 'Daily Muhurta'; },
+    { n: 'II', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[1].title : 'Shubh Muhurta'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[1].line : 'Daily Muhurta'; },
       art: function () {
-        var s = '<circle cx="100" cy="150" r="72" stroke-width="1.9"/><circle cx="100" cy="150" r="60" stroke="' + GL + '" stroke-width=".9"/>', i, p, q;
-        for (i = 0; i < 8; i++) { p = pol(100, 150, 24, i * Math.PI / 4); q = pol(100, 150, 60, i * Math.PI / 4); s += '<path d="M' + p[0] + ' ' + p[1] + 'L' + q[0] + ' ' + q[1] + '"/>'; }
-        for (i = 0; i < 8; i++) { p = pol(100, 150, 66, i * Math.PI / 4 + Math.PI / 8); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.4" fill="' + INK + '" stroke="none"/>'; }
-        s += '<circle cx="100" cy="150" r="24" fill="' + GOLD + '"/><circle cx="100" cy="150" r="9" fill="' + IV + '"/>';
-        [[38, 80], [162, 80], [38, 220], [162, 220]].forEach(function (c) { s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="7"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="2" fill="' + INK + '" stroke="none"/>'; });
-        return s;
+        var s = '<circle cx="100" cy="150" r="68" stroke-width="1.6"/><circle cx="100" cy="150" r="48" stroke="' + GL + '" stroke-width=".9"/>', i, p, q;
+        for (i = 0; i < 12; i++) { p = pol(100, 150, 48, i * Math.PI / 6); q = pol(100, 150, 68, i * Math.PI / 6); s += '<path d="M' + p[0] + ' ' + p[1] + 'L' + q[0] + ' ' + q[1] + '"/>'; }
+        s += '<circle cx="100" cy="150" r="18" fill="' + GOLD + '"/><path d="M100 150L100 112M100 150L128 164"/>';
+        return s + '<path d="M48 250h104" stroke="' + GL + '"/>';
       } },
-    { n: 'XVII', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[2].title : 'Rahu Kaal & Disha Shool'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[2].line : 'Rahu Kaal'; },
+    { n: 'III', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[2].title : 'Rahu Kaal & Disha Shool'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[2].line : 'Rahu Kaal'; },
       art: function () {
-        var s = '<circle cx="100" cy="150" r="76" stroke="' + GL + '" stroke-width=".9"/><polygon points="' + pts(100, 150, 60, 20, 8) + '" fill="' + GOLD + '"/>' +
-          '<polygon points="' + pts(100, 150, 32, 13, 8, -Math.PI / 2 + Math.PI / 8) + '" fill="' + IV + '" stroke-width="1.2"/>';
-        [[44, 88], [158, 92], [32, 172], [170, 178], [62, 226]].forEach(function (c) { s += '<polygon points="' + pts(c[0], c[1], 9, 2.4, 4) + '" fill="' + INK + '" stroke="none"/>'; });
-        return s + '<path d="M30 252q17-9 35 0t35 0t35 0t35 0M30 264q17-9 35 0t35 0t35 0t35 0M30 276q17-9 35 0t35 0t35 0t35 0" stroke-width="1.2"/>';
+        return '<circle cx="100" cy="148" r="66" stroke="' + GL + '" stroke-width=".9"/>' +
+          '<polygon points="' + pts(100, 148, 62, 16, 4) + '" fill="' + GOLD + '"/>' +
+          '<polygon points="' + pts(100, 148, 42, 11, 4, Math.PI / 4) + '" fill="' + IV + '" stroke="' + INK + '"/>' +
+          '<circle cx="100" cy="148" r="8" fill="' + INK + '"/>' +
+          '<path d="M52 248h96" stroke="' + GL + '"/>';
       } },
-    { n: 'XVIII', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[3].title : 'Vrat, Parva & Vishesh'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[3].line : 'Vrat & Festival'; },
+    { n: 'IV', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[3].title : 'Vrat, Parva & Vishesh'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[3].line : 'Vrat & Festival'; },
       art: function () {
-        var s = '<circle cx="100" cy="140" r="68" stroke="' + GL + '" stroke-width=".9"/>', i, p, q;
-        for (i = 0; i < 36; i++) { p = pol(100, 140, 72, i * Math.PI / 18); q = pol(100, 140, i % 3 ? 78 : 86, i * Math.PI / 18); s += '<path d="M' + p[0] + ' ' + p[1] + 'L' + q[0] + ' ' + q[1] + '" stroke="' + GL + '" stroke-width="1"/>'; }
-        s += '<circle cx="90" cy="140" r="42" fill="' + GOLD + '"/><circle cx="108" cy="128" r="35" fill="' + IV + '" stroke="none"/>';
-        [[126, 178, 2.6], [66, 104, 2.2], [136, 112, 1.8]].forEach(function (c) { s += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" fill="' + INK + '" stroke="none"/>'; });
-        return s + '<rect x="34" y="240" width="22" height="36"/><path d="M34 240l11-14 11 14"/><rect x="144" y="240" width="22" height="36"/><path d="M144 240l11-14 11 14"/><path d="M84 278Q98 262 100 250M116 278Q102 262 100 250"/>';
+        return '<path d="M100 84c12 18 12 34 0 44c-12-10-12-26 0-44z" fill="' + GOLD + '"/>' +
+          '<path d="M68 148h64l-8 34c-6 18-42 18-48 0z" fill="' + GOLD + '"/>' +
+          '<path d="M62 148c12-10 64-10 76 0"/>' +
+          '<path d="M58 214h84M70 228h60" stroke="' + GL + '"/>' +
+          '<circle cx="100" cy="150" r="72" stroke="' + GL + '" stroke-width=".8" stroke-dasharray="2 4"/>';
       } },
-    { n: 'XIX', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[4].title : 'Sanatan Free Tools'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[4].line : 'Kundali, Vastu & Tarot'; },
+    { n: 'V', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[4].title : 'Sanatan Free Tools'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[4].line : 'Kundali, Vastu & Tarot'; },
       art: function () {
-        var s = '', i, a, p, q, t;
-        for (i = 0; i < 16; i++) {
-          a = i * Math.PI / 8 - Math.PI / 2;
-          if (i % 2 === 0) { p = pol(100, 140, 40, a - .11); q = pol(100, 140, 40, a + .11); t = pol(100, 140, 76, a); s += '<polygon points="' + p.join(',') + ' ' + t.join(',') + ' ' + q.join(',') + '" fill="' + GOLD + '"/>'; }
-          else { p = pol(100, 140, 42, a); q = pol(100, 140, 60, a); s += '<path d="M' + p[0] + ' ' + p[1] + 'L' + q[0] + ' ' + q[1] + '"/>'; }
-        }
-        s += '<circle cx="100" cy="140" r="31" fill="' + GOLD + '"/><circle cx="100" cy="140" r="21" stroke="' + INK + '" stroke-width="1"/>';
-        return s + '<path d="M30 238h140M30 238v34h140v-34M30 255h140M72 238v17M114 238v17M156 238v17M51 255v17M93 255v17M135 255v17"/>';
+        return '<rect x="38" y="88" width="124" height="124" rx="2"/>' +
+          '<polygon points="100,88 162,150 100,212 38,150" fill="' + GOLD + '" fill-opacity=".28"/>' +
+          '<path d="M38 88L162 212M162 88L38 212"/>' +
+          '<circle cx="100" cy="150" r="10" fill="' + GOLD + '"/>' +
+          '<path d="M50 246h100" stroke="' + GL + '"/>';
       } }
   ];
 
