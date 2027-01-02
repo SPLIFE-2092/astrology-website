@@ -1,0 +1,156 @@
+[
+  {
+    "id": "achaman",
+    "title": "Achaman & Pavitrikaran",
+    "category": "purva-karma",
+    "duration": "2 min",
+    "samagri": ["Panchpatra (Copper spoon & cup)", "Clean Jal (Water)"],
+    "sanskrit": "ॐ केशवाय नमः । ॐ नारायणाय नमः । ॐ माधवाय नमः । ॐ हृषीकेशाय नमः ॥",
+    "hinglish": "Om Keshavaya Namah. Om Narayanaya Namah. Om Madhavaya Namah. Om Hrishikeshaya Namah.",
+    "meaning": "Sip holy water three times with the first three names for inner purification, and wash hands with the fourth.",
+    "steps": ["Sit facing East or North on a clean Asana.", "Take a drop of water in the right palm and sip once per name.", "Wash right hand with Om Hrishikeshaya Namah."]
+  },
+  {
+    "id": "deep-pujan",
+    "title": "Deep Pujan (Lighting the Lamp)",
+    "category": "purva-karma",
+    "duration": "2 min",
+    "samagri": ["Brass/Clay Diya", "Ghee or Sesame Oil", "Cotton Wick", "Akshat & Pushpa"],
+    "sanskrit": "शुभं करोति कल्याणमारोग्यं धनसम्पदः । शत्रुबुद्धिविनाशाय दीपज्योतिर्नमोऽस्तुते ॥",
+    "hinglish": "Shubham karoti kalyanam arogyam dhanasampadah. Shatrubuddhi vinashaya deepajyotir namostute.",
+    "meaning": "Salutations to the auspicious lamp light that brings well-being, health, prosperity, and removes negative thoughts.",
+    "steps": ["Light the diya before beginning puja.", "Offer akshat (unbroken rice) and a flower near the base of the diya.", "Bow with folded hands."]
+  },
+  {
+    "id": "shankh-pujan",
+    "title": "Shankh Pujan (Conch Worship)",
+    "category": "purva-karma",
+    "duration": "2 min",
+    "samagri": ["Shankh (Conch)", "Jal", "Chandan", "Pushpa"],
+    "sanskrit": "त्वं पुरा सागरोत्पन्नो विष्णुना विधृतः करे । देवैश्च पूजितः सर्वैः पाञ्चजन्य नमोऽस्तुते ॥",
+    "hinglish": "Tvam pura sagarotpanno Vishnuna vidhritah kare. Devaishcha pujitah sarvaih Panchajanya namostute.",
+    "meaning": "Born from the ocean in ancient times and held by Lord Vishnu, O Panchajanya Shankh, I bow to you.",
+    "steps": ["Fill the Shankh with clean water and place it on its stand.", "Apply Chandan and offer a flower.", "Chant the mantra and sprinkle a few drops of Shankh water around the puja space."]
+  },
+  {
+    "id": "ghanta-pujan",
+    "title": "Ghanta Pujan (Bell Worship)",
+    "category": "purva-karma",
+    "duration": "1 min",
+    "samagri": ["Puja Ghanta (Brass Bell)", "Chandan", "Akshat"],
+    "sanskrit": "आगमार्थं तु देवानां गमनार्थं तु रक्षसाम् । कुर्याद् घण्टारवं तत्र देवताह्वानलाञ्छनम् ॥",
+    "hinglish": "Agamartham tu devanam gamanartham tu rakshasam. Kuryad ghantaravam tatra devatahvana lanchhanam.",
+    "meaning": "For welcoming divine energies and dispelling negativity, we sound the sacred bell as an invocation.",
+    "steps": ["Apply a dot of Chandan on the bell.", "Ring the bell gently with the left hand while invoking the deity."]
+  },
+  {
+    "id": "kalash-pujan",
+    "title": "Kalash Sthapana & Pujan",
+    "category": "purva-karma",
+    "duration": "3 min",
+    "samagri": ["Copper/Clay Kalash", "Jal", "Mango Leaves (5)", "Coconut", "Mouly (Sacred Thread)"],
+    "sanskrit": "कलशस्य मुखे विष्णुः कण्ठे रुद्रः समाश्रितः । मूले तत्र स्थितो ब्रह्मा मध्ये मातृगणाः स्मृताः ॥",
+    "hinglish": "Kalashasya mukhe Vishnuh kanthe Rudrah samashritah. Mule tatra sthito Brahma madhye matrigana smritah.",
+    "meaning": "Lord Vishnu abides at the mouth of the Kalash, Shiva at the neck, Brahma at the base, and the sacred rivers within.",
+    "steps": ["Tie mouly around the Kalash neck and draw a Swastik with Roli.", "Fill with water, place 5 mango leaves, and top with a coconut.", "Invoke sacred rivers and Panchdevta."]
+  },
+  {
+    "id": "ganesh-dhyan",
+    "title": "Ganesh Ka Dhyan",
+    "category": "panchdev-dhyan",
+    "duration": "2 min",
+    "samagri": ["Durva Grass", "Red/Yellow Pushpa", "Modak or Gud"],
+    "sanskrit": "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
+    "hinglish": "Vakratunda mahakaya suryakoti samaprabha. Nirvighnam kuru me deva sarvakaryeshu sarvada.",
+    "meaning": "O Lord Ganesha of curved trunk and radiance of a crore suns, please remove all obstacles from all my endeavors.",
+    "steps": ["Close your eyes and visualize Lord Ganesha.", "Offer Durva grass and a flower while chanting.", "Begin all other pujas after Ganesh Dhyan."]
+  },
+  {
+    "id": "surya-dhyan",
+    "title": "Surya Ka Dhyan & Arghya",
+    "category": "panchdev-dhyan",
+    "duration": "3 min",
+    "samagri": ["Copper Lota", "Water", "Roli", "Red Flower"],
+    "sanskrit": "ध्येयः सदा सवितृमण्डलमध्यवर्ती नारायणः सरसिजासनसन्निविष्टः । केयूरवान् मकरकुण्डलवान् किरीटी हारी हिरण्मयवपुर्धृतशङ्खचक्रः ॥",
+    "hinglish": "Dhyeyah sada savitrimandala madhyavarti Narayanah sarasijasana sannivishtah. Keyuravan makarakundalavan kiriti hari hiranmayavapur dhritashankhachakrah.",
+    "meaning": "Meditate upon Surya-Narayana seated at the center of the solar orb, radiant as gold and bearing the conch and discus.",
+    "steps": ["Face East in the morning.", "Offer water slowly from a copper vessel while gazing through the stream.", "Chant Om Suryaya Namah 3 or 11 times."]
+  },
+  {
+    "id": "vishnu-dhyan",
+    "title": "Vishnu Ka Dhyan",
+    "category": "panchdev-dhyan",
+    "duration": "2 min",
+    "samagri": ["Tulsi Dal", "Yellow Pushpa", "Chandan"],
+    "sanskrit": "शान्ताकारं भुजगशयनं पद्मनाभं सुरेशं विश्वाधारं गगनसदृशं मेघवर्णं शुभाङ्गम् ।",
+    "hinglish": "Shantakaram bhujagashayanam padmanabham suresham vishwadharam gaganasadrisham meghavarnam shubhangam.",
+    "meaning": "I meditate upon Lord Vishnu, embodiment of peace, resting on Sheshanaga, the support of the entire universe.",
+    "steps": ["Offer Tulsi leaves and yellow flowers.", "Meditate on calm, steady preservation and dharma."]
+  },
+  {
+    "id": "shiv-dhyan",
+    "title": "Shiv Ka Dhyan",
+    "category": "panchdev-dhyan",
+    "duration": "2 min",
+    "samagri": ["Bilva Patra (Bel Leaf)", "Jal", "White Pushpa", "Bhasma / Chandan"],
+    "sanskrit": "ध्यायेन्नित्यं महेशं रजतगिरिनिभं चारुचन्द्रावतंसं रत्नाकल्पोज्ज्वलाङ्गं परशुमृगवराभीतिहस्तं प्रसन्नम् ।",
+    "hinglish": "Dhyayen nityam mahesham rajatagirinibham charuchandravatamsam ratnakalpojjvalangam parashumrigavarabhitihastam prasannam.",
+    "meaning": "Meditate daily on Lord Shiva, radiant like a silver mountain, adorned with the crescent moon, serene and bestowing fearlessness.",
+    "steps": ["Offer cool water and Bilva patra on the Shivling.", "Chant Om Namah Shivaya with steady breath."]
+  },
+  {
+    "id": "durga-dhyan",
+    "title": "Durga Ka Dhyan",
+    "category": "panchdev-dhyan",
+    "duration": "2 min",
+    "samagri": ["Red Hibiscus/Rose", "Roli / Kumkum", "Dhoop & Deep"],
+    "sanskrit": "या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
+    "hinglish": "Ya devi sarvabhuteshu shaktirupena samsthita. Namastasyai namastasyai namastasyai namo namah.",
+    "meaning": "Salutations again and again to the Divine Mother who abides in all beings as strength, wisdom, and grace.",
+    "steps": ["Offer red flowers and kumkum.", "Chant the verse three times with devotion."]
+  },
+  {
+    "id": "shiv-puja-vidhan",
+    "title": "Nitya Shiv Puja (Panchopachara)",
+    "category": "puja-vidhan",
+    "duration": "10 min",
+    "samagri": ["Jal / Milk", "Bilva Patra", "Chandan", "Dhoop", "Deep", "Naivedya"],
+    "sanskrit": "ॐ नमः शिवाय । त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥",
+    "hinglish": "Om Namah Shivaya. Tryambakam yajamahe sugandhim pushtivardhanam. Urvarukamiva bandhanan mrityor mukshiya mamritat.",
+    "meaning": "Step-by-step daily Panchopachara worship of Lord Shiva: Snan, Chandan, Bilva Patra, Dhoop-Deep, and Naivedya.",
+    "steps": ["Abhishek with Jal while chanting Om Namah Shivaya.", "Apply Tripundra Chandan and offer 3-leaf Bilva Patra.", "Offer Dhoop, Deep, Naivedya, and perform Karpoor Aarti."]
+  },
+  {
+    "id": "durga-puja-vidhan",
+    "title": "Nitya Durga Puja Vidhan",
+    "category": "puja-vidhan",
+    "duration": "10 min",
+    "samagri": ["Red Cloth", "Kumkum", "Red Flowers", "Dhoop", "Deep", "Fruits/Mishri"],
+    "sanskrit": "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तुते ॥",
+    "hinglish": "Sarvamangala mangalye shive sarvartha sadhike. Sharanye tryambake gauri narayani namostute.",
+    "meaning": "O auspicious Maa Durga, fulfiller of all noble aims and refuge of all, salutations to You.",
+    "steps": ["Invoke Maa Durga with Achaman and Deep Pujan.", "Offer Kumkum, Akshat, and Red Flowers.", "Recite Durga Chalisa or 32 Names of Maa Durga, followed by Aarti."]
+  },
+  {
+    "id": "nitya-hom",
+    "title": "Nitya Hom (Daily Havan / Agni Ahuti)",
+    "category": "puja-vidhan",
+    "duration": "10 min",
+    "samagri": ["Copper Havan Kund", "Samidha / Cow Dung Cake", "Pure Cow Ghee", "Havan Samagri"],
+    "sanskrit": "ॐ अग्नये स्वाहा, इदमग्नये न मम । ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात् स्वाहा ॥",
+    "hinglish": "Om Agnaye Svaha, idam agnaye na mama. Om Bhur Bhuvah Svah... Gayatri Mantra Svaha.",
+    "meaning": "Daily offering of pure ghee and herbs into the sacred fire with Svaha (not mine, offered to the Divine).",
+    "steps": ["Light clean samidha in the Havan Kund.", "Offer 3 ghee ahutis to Agni, Prajapati, and Surya.", "Offer 5, 11, or 24 Gayatri Mantra ahutis with Svaha, concluding with Purnahuti."]
+  },
+  {
+    "id": "kshama-prarthana",
+    "title": "Kshama Prarthana (Closing Prayer)",
+    "category": "aarti-kshama",
+    "duration": "1 min",
+    "samagri": ["Folded Hands", "Pushpanjali"],
+    "sanskrit": "आवाहनं न जानामि न जानामि विसर्जनम् । पूजां चैव न जानामि क्षमस्व परमेश्वर ॥",
+    "hinglish": "Avahanam na janami na janami visarjanam. Pujam chaiva na janami kshamasva parameshwara.",
+    "meaning": "O Supreme Lord, I do not know the full art of invocation or worship; please forgive any unintentional mistakes.",
+    "steps": ["Hold a flower with folded hands at the end of puja.", "Chant the verse and offer the flower at the altar."]
+  }
+]

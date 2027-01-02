@@ -475,3 +475,17 @@ export function formatPanchangWhatsApp(p) {
     '🙏 *Astro Taro Life — https://astro.sonuojha.com*'
   ].join('\n');
 }
+
+export function filterPujas(items = [], query = '', category = 'all') {
+  const q = String(query || '').trim().toLowerCase();
+  return items.filter((item) => {
+    const catOk = category === 'all' || item.category === category;
+    if (!catOk) return false;
+    if (!q) return true;
+    return (
+      item.title.toLowerCase().includes(q) ||
+      item.hinglish.toLowerCase().includes(q) ||
+      item.meaning.toLowerCase().includes(q)
+    );
+  });
+}

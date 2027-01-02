@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { calculateLifePath, calculateKundali, drawTarotCards, calculateVastuScore, getDailyPanchang, formatPanchangWhatsApp } from '../assets/js/atl-tools-engine.js';
+import { calculateLifePath, calculateKundali, drawTarotCards, calculateVastuScore, getDailyPanchang, formatPanchangWhatsApp, filterPujas } from '../assets/js/atl-tools-engine.js';
 
 const root = process.cwd();
 
@@ -117,4 +117,12 @@ test('Daily Panchang: returns Vikram Samvat, Tithi, Nakshatra, Rahu Kaal, and 5 
   const wa = formatPanchangWhatsApp(p);
   assert.ok(wa.includes('Vikram Samvat') && wa.includes('2083'));
   assert.ok(wa.includes('Rahu Kaal') && wa.includes('Disha Shool'));
+});
+
+test('Nityakram Puja Library: puja_library.json contract and filterPujas', () => {
+  const pujas = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/puja_library.json'), 'utf8'));
+  assert.ok(pujas.length >= 12);
+  assert.ok(pujas.every((x) => x.id && x.title && x.category && x.sanskrit && x.hinglish && x.meaning));
+  const shankh = filterPujas(pujas, 'shankh', 'all');
+  assert.ok(shankh.length >= 1 && shankh[0].title.toLowerCase().includes('shankh'));
 });
