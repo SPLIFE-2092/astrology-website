@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { calculateLifePath, calculateKundali, drawTarotCards, calculateVastuScore } from '../assets/js/atl-tools-engine.js';
+import { calculateLifePath, calculateKundali, drawTarotCards, calculateVastuScore, getDailyPanchang } from '../assets/js/atl-tools-engine.js';
 
 const root = process.cwd();
 
@@ -104,4 +104,13 @@ test('Vastu Remedies: avoid placement returns targeted remedy & element', () => 
   assert.equal(res.breakdown[0].status, 'avoid');
   assert.equal(res.breakdown[0].element, 'Water / Space');
   assert.ok(res.breakdown[0].remedy && res.breakdown[0].remedy.length > 10);
+});
+
+test('Daily Panchang: returns Vikram Samvat, Tithi, Nakshatra, Rahu Kaal, and 5 Hero Cards', () => {
+  const p = getDailyPanchang(new Date('2027-01-03T06:00:00+05:30'));
+  assert.equal(p.vikramSamvat, 2083);
+  assert.equal(p.shakaSamvat, 1948);
+  assert.equal(p.vara, 'Ravivar');
+  assert.ok(p.tithi && p.nakshatra && p.rahuKaal && p.dishaShool);
+  assert.equal(p.cards.length, 5);
 });

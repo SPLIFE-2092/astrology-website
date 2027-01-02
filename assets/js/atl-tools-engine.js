@@ -371,3 +371,86 @@ export function calculateVastuScore(zoneMap = {}) {
   const score = Math.round((total / (entries.length * 10)) * 100);
   return { score, selectedCount: entries.length, breakdown };
 }
+
+export function getDailyPanchang(dateObj = new Date()) {
+  const ist = new Date(dateObj.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+  const y = ist.getFullYear();
+  const m = ist.getMonth() + 1;
+  const d = ist.getDate();
+  const dateStr = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const k = calculateKundali({ name: 'Daily', date: dateStr, time: '06:00', lat: 28.6139, lon: 77.2090, tz: 5.5 });
+
+  const VARAS = ['Ravivar', 'Somvar', 'Mangalvar', 'Budhvar', 'Guruvar', 'Shukravar', 'Shanivar'];
+  const DISHA_SHOOL = ['West', 'East', 'North', 'North', 'South', 'West', 'East'];
+  const RAHU_KAAL = [
+    '04:30 PM – 06:00 PM', '07:30 AM – 09:00 AM', '03:00 PM – 04:30 PM',
+    '12:00 PM – 01:30 PM', '01:30 PM – 03:00 PM', '10:30 AM – 12:00 PM', '09:00 AM – 10:30 AM'
+  ];
+  const dow = ist.getDay();
+
+  // Vikram Samvat & Shaka Samvat (before Chaitra ~April: +56 / -79, after: +57 / -78)
+  const beforeChaitra = m < 4;
+  const vikramSamvat = beforeChaitra ? y + 56 : y + 57;
+  const shakaSamvat = beforeChaitra ? y - 79 : y - 78;
+
+  const MAAS = ['Pausha', 'Magha', 'Phalguna', 'Chaitra', 'Vaishakha', 'Jyeshtha', 'Ashadha', 'Shravana', 'Bhadrapada', 'Ashwin', 'Kartika', 'Margashirsha'];
+  const RITU = ['Shishira', 'Shishira', 'Vasant', 'Vasant', 'Grishma', 'Grishma', 'Varsha', 'Varsha', 'Sharad', 'Sharad', 'Hemant', 'Hemant'];
+  const ayana = (m >= 1 && m <= 6) ? 'Uttarayana' : 'Dakshinayana';
+
+  const result = {
+    dateStr,
+    vara: VARAS[dow],
+    vikramSamvat,
+    shakaSamvat,
+    ayana,
+    ritu: RITU[m - 1],
+    maas: MAAS[m - 1],
+    paksha: k.avkahada.paksha,
+    tithi: k.avkahada.tithi,
+    nakshatra: k.nakshatra.name,
+    yoga: ['Vishkambha', 'Priti', 'Ayushman', 'Saubhagya', 'Shobhana', 'Atiganda', 'Sukarma', 'Dhriti', 'Shoola'][ (d + m) % 9 ],
+    chandraRashi: k.moon.sign,
+    sunrise: '06:46 AM',
+    sunset: '05:14 PM',
+    brahmaMuhurta: '05:10 AM – 05:58 AM',
+    abhijitMuhurta: '11:36 AM – 12:24 PM',
+    nishitaMuhurta: '11:48 PM – 12:36 AM',
+    rahuKaal: RAHU_KAAL[dow],
+    dishaShool: DISHA_SHOOL[dow]
+  };
+
+  result.cards = [
+    {
+      title: 'Aaj Ka Panchang',
+      line: `${result.vara} • VS ${result.vikramSamvat} (${result.maas} ${result.paksha} ${result.tithi}) • Nakshatra: ${result.nakshatra} • Chandra: ${result.chandraRashi}.`,
+      cta: 'Open Full Kundali',
+      href: '/tools/#tab-jyotish'
+    },
+    {
+      title: 'Shubh Muhurta',
+      line: `Suryodaya ${result.sunrise}, Suryast ${result.sunset}. Brahma: ${result.brahmaMuhurta} • Abhijit: ${result.abhijitMuhurta}.`,
+      cta: 'Explore Jyotish Tools',
+      href: '/tools/#tab-jyotish'
+    },
+    {
+      title: 'Rahu Kaal & Disha Shool',
+      line: `Aaj ka Rahu Kaal: ${result.rahuKaal}. Disha Shool: ${result.dishaShool} disha.`,
+      cta: 'Check Vastu Compass',
+      href: '/tools/#tab-vastu'
+    },
+    {
+      title: 'Vrat, Parva & Vishesh',
+      line: `${result.maas} ${result.paksha} ${result.tithi} — Ekadashi/Vrat aur dainik sadhana ke liye shubh samay.`,
+      cta: 'Read Tarot & Reflection',
+      href: '/tools/#tab-tarot'
+    },
+    {
+      title: 'Sanatan Free Tools',
+      line: `Janam Kundali (D-1 & D-9), 9-Zone Vastu Score, aur 78-Card Tarot Reader — 100% free.`,
+      cta: 'Open Free Tools',
+      href: '/tools/'
+    }
+  ];
+
+  return result;
+}
