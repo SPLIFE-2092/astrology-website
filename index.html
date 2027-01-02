@@ -392,7 +392,7 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
             <a class="atl-btn" href="/request-appointment/">Request an appointment</a>
             <button type="button" class="atl-again">Draw again</button>
           </div>
-          <p class="atl-r-note">A traditional meaning, not a prediction. Readings are for entertainment.</p>
+          <p class="atl-r-note">Calculated live in IST for personal reflection and educational purposes.</p>
         </div>
       </div>
     </div>
@@ -621,7 +621,7 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
       '<rect x="9" y="9" width="182" height="312" rx="3" fill="none" stroke="' + GL + '" stroke-width="1.2"/><rect x="14" y="14" width="172" height="302" rx="2" fill="none" stroke="' + GL + '" stroke-width=".5"/>' +
       '<text class="atl-fn" x="100" y="42" text-anchor="middle">' + d.n + '</text>' +
       '<g fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d.art() + '</g>' +
-      '<text class="atl-fm" x="100" y="302" text-anchor="middle">' + d.name.toUpperCase() + '</text></svg>';
+      '<text class="atl-fm" x="100" y="302" text-anchor="middle"' + (d.name.length > 15 ? ' style="font-size:9.5px;letter-spacing:.06em"' : '') + '>' + d.name.toUpperCase() + '</text></svg>';
   }
   var LOTUS = ['M150 152C108.4 167.1 44.8 147.5 27.0 116.7C58.4 100.0 122.7 117.1 150 152', 'M150 152C177.3 117.1 241.6 100.0 273.0 116.7C255.2 147.5 191.6 167.1 150 152', 'M150 152C101.4 149.6 44.1 103.0 38.1 64.6C76.9 61.1 135.9 105.5 150 152', 'M150 152C164.1 105.5 223.1 61.1 261.9 64.6C255.9 103.0 198.6 149.6 150 152', 'M150 152C105.6 129.1 67.8 60.9 75.0 22.1C112.2 35.3 152.4 102.1 150 152', 'M150 152C147.6 102.1 187.8 35.3 225.0 22.1C232.2 60.9 194.4 129.1 150 152', 'M150 152C124.0 107.8 125.3 25.6 150.0 -6.0C174.7 25.6 176.0 107.8 150 152'];
   function back() {
@@ -687,10 +687,8 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
     reveal.setAttribute('aria-hidden', 'false');
     root.classList.add('is-drawn');
     if (status) status.textContent = 'You drew ' + d.name + '. ' + d.mean;
-    if (window.innerWidth < 901) {
-      var sr = slot.getBoundingClientRect();
-      if (sr.bottom > window.innerHeight - 96 || sr.top < 80) slot.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    }
+    if (window.sxLenis) window.sxLenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   }
 
   function again() {
