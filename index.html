@@ -430,8 +430,21 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
 .atl-hero .atl-swap { display: grid; margin-top: clamp(22px, 3.4vh, 36px); }
 .atl-hero .atl-intro, .atl-hero .atl-reveal { grid-area: 1 / 1; transition: opacity .6s ease, transform .8s var(--ease, ease-out), visibility 0s linear 0s; }
 .atl-hero .atl-reveal { opacity: 0; visibility: hidden; transform: translateY(16px); }
-.atl-hero.is-drawn .atl-intro { opacity: 0; visibility: hidden; transform: translateY(-12px); transition-delay: 0s, 0s, .6s; }
-.atl-hero.is-drawn .atl-reveal { opacity: 1; visibility: visible; transform: none; transition-delay: .75s, .75s, 0s; }
+.atl-hero.is-drawn .atl-intro { opacity: 0; visibility: hidden; transform: translateY(-12px); transition-delay: 0s, 0s, .6s; display: none; }
+.atl-hero.is-drawn .atl-reveal { opacity: 1; visibility: visible; transform: none; transition-delay: .45s, .45s, 0s; }
+.atl-hero.is-drawn .atl-title,
+.atl-hero.is-drawn .atl-r-name,
+.atl-hero.is-drawn .atl-r-mean,
+.atl-hero.is-drawn .atl-r-ask { display: none; }
+.atl-hero.is-drawn { --cw: clamp(210px, 21vw, 280px); }
+.atl-hero.is-drawn .atl-wrap { align-items: center; padding-top: clamp(24px, 4vh, 48px); padding-bottom: 48px; }
+@media (max-width: 900px) {
+  .atl-hero.is-drawn { --cw: min(62vw, 240px); }
+  .atl-hero.is-drawn .atl-wrap { grid-template-columns: 1fr; row-gap: 24px; text-align: center; }
+  .atl-hero.is-drawn .atl-altar { grid-column: 1; grid-row: 1; justify-self: center; }
+  .atl-hero.is-drawn .atl-col { grid-column: 1; grid-row: 2; }
+  .atl-hero.is-drawn .atl-reveal .atl-actions { justify-content: center; }
+}
 
 .atl-hero .atl-lead { margin: 0; max-width: 40ch; font: 400 var(--fs-body, 1.125rem)/1.65 var(--f-body, sans-serif); color: var(--c-on-dark, #F3ECE0); }
 .atl-hero .atl-actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
@@ -699,6 +712,7 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
     reveal.querySelector('.atl-r-mean').textContent = d.mean;
     reveal.setAttribute('aria-hidden', 'false');
     root.classList.add('is-drawn');
+    requestAnimationFrame(function () { place(i); });
     if (status) status.textContent = 'You drew ' + d.name + '. ' + d.mean;
     if (window.sxLenis) window.sxLenis.scrollTo(0);
     else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
