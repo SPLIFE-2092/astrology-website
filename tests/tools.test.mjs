@@ -81,4 +81,16 @@ test('Vastu Score: ideal placements return 100%', () => {
   assert.equal(res.score, 100);
   assert.equal(res.selectedCount, 3);
   assert.equal(res.breakdown[0].status, 'ideal');
+  assert.equal(res.breakdown[0].remedy, null);
+});
+
+test('Vastu Remedies: avoid placement returns targeted remedy & element', () => {
+  const res = calculateVastuScore({
+    NE: 'Bathroom / Toilet',
+    SE: 'Kitchen'
+  });
+  assert.equal(res.score, 50);
+  assert.equal(res.breakdown[0].status, 'avoid');
+  assert.equal(res.breakdown[0].element, 'Water / Space');
+  assert.ok(res.breakdown[0].remedy && res.breakdown[0].remedy.length > 10);
 });

@@ -201,15 +201,34 @@ export function drawTarotCards(deck, count = 1) {
 }
 
 const VASTU_RULES = {
-  NE:     { ideal: ['Prayer Room (Puja)', 'Study', 'Living Room', 'Main Entrance'], avoid: ['Kitchen', 'Bathroom / Toilet', 'Heavy Storage'] },
-  E:      { ideal: ['Main Entrance', 'Living Room', 'Study', 'Bathroom / Toilet'], avoid: ['Heavy Storage'] },
-  N:      { ideal: ['Living Room', 'Study', 'Main Entrance'], avoid: ['Kitchen', 'Heavy Storage'] },
-  SE:     { ideal: ['Kitchen'], avoid: ['Prayer Room (Puja)', 'Master Bedroom', 'Bathroom / Toilet'] },
-  S:      { ideal: ['Master Bedroom', 'Heavy Storage'], avoid: ['Prayer Room (Puja)', 'Main Entrance'] },
-  SW:     { ideal: ['Master Bedroom', 'Heavy Storage'], avoid: ['Prayer Room (Puja)', 'Kitchen', 'Bathroom / Toilet'] },
-  W:      { ideal: ['Dining', 'Study', 'Guest Room'], avoid: ['Main Entrance'] },
-  NW:     { ideal: ['Guest Room', 'Bathroom / Toilet', 'Dining'], avoid: ['Master Bedroom', 'Prayer Room (Puja)'] },
-  Center: { ideal: ['Open / Brahmasthan', 'Living Room'], avoid: ['Kitchen', 'Bathroom / Toilet', 'Heavy Storage'] }
+  NE:     { element: 'Water / Space', ideal: ['Prayer Room (Puja)', 'Study', 'Living Room', 'Main Entrance'], avoid: ['Kitchen', 'Bathroom / Toilet', 'Heavy Storage'] },
+  E:      { element: 'Air / Sun',     ideal: ['Main Entrance', 'Living Room', 'Study', 'Dining'], avoid: ['Bathroom / Toilet', 'Heavy Storage'] },
+  N:      { element: 'Water',         ideal: ['Main Entrance', 'Living Room', 'Study'], avoid: ['Kitchen', 'Bathroom / Toilet', 'Heavy Storage'] },
+  NW:     { element: 'Air',           ideal: ['Guest Room', 'Bathroom / Toilet', 'Dining'], avoid: ['Master Bedroom', 'Prayer Room (Puja)'] },
+  SE:     { element: 'Fire',          ideal: ['Kitchen'], avoid: ['Prayer Room (Puja)', 'Master Bedroom', 'Bathroom / Toilet'] },
+  W:      { element: 'Space / Earth', ideal: ['Dining', 'Study', 'Guest Room', 'Bathroom / Toilet'], avoid: ['Main Entrance', 'Kitchen'] },
+  S:      { element: 'Fire / Earth',  ideal: ['Master Bedroom', 'Heavy Storage'], avoid: ['Prayer Room (Puja)', 'Main Entrance'] },
+  SW:     { element: 'Earth',         ideal: ['Master Bedroom', 'Heavy Storage'], avoid: ['Prayer Room (Puja)', 'Kitchen', 'Bathroom / Toilet', 'Main Entrance'] },
+  Center: { element: 'Space / Brahmasthan', ideal: ['Open / Brahmasthan', 'Living Room'], avoid: ['Kitchen', 'Bathroom / Toilet', 'Heavy Storage'] }
+};
+
+const VASTU_REMEDIES = {
+  'Bathroom / Toilet|NE': 'Install a strong exhaust fan, keep the door shut, use bright white/light tones, and reduce heavy clutter.',
+  'Kitchen|NE': 'Use light, airy colors, maximize ventilation, and keep the stove facing East to balance the water/light zone.',
+  'Heavy Storage|NE': 'Clear bulky items from the Northeast to keep the Ishanya zone light, open, and uncluttered.',
+  'Bathroom / Toilet|SE': 'Keep dampness under control with exhaust fans, add warm lighting, and separate water fixtures from heat sources.',
+  'Prayer Room (Puja)|SE': 'Use calm neutral tones and gentle warm lighting, or shift the prayer space toward North-East if feasible.',
+  'Main Entrance|SW': 'Keep the threshold well-lit and unobstructed, and anchor the room with earthy tones and heavier furniture.',
+  'Bathroom / Toilet|SW': 'Maintain strong exhaust ventilation, keep the door closed, and use warm earthy tones.',
+  NE: 'Maximize ventilation, keep the zone bright with pale/white tones, and avoid heavy clutter.',
+  E: 'Keep windows unobstructed for morning sunlight, add exhaust ventilation, and use light, warm neutrals.',
+  N: 'Improve cross-ventilation, use light/cool shades, and avoid blocking north-facing light sources.',
+  NW: 'Ensure steady airflow, keep lighting warm and balanced, and anchor the space with calmer earth tones.',
+  SE: 'Add warm lighting, control dampness with exhaust fans, and separate water fixtures from heat sources.',
+  W: 'Use warm interior lighting and clean, clutter-free entryways to balance afternoon heat.',
+  S: 'Use warm, grounded colors, keep heavy storage neat, and avoid dampness or water accumulation.',
+  SW: 'Ground the room with earthy tones and heavier furniture, and keep doors well-lit.',
+  Center: 'Clear central walkways, remove bulky items from the middle, and maximize overhead light and air circulation.'
 };
 
 export function calculateVastuScore(zoneMap = {}) {
@@ -218,16 +237,17 @@ export function calculateVastuScore(zoneMap = {}) {
 
   let total = 0;
   const breakdown = entries.map(([dir, room]) => {
-    const rule = VASTU_RULES[dir] || { ideal: [], avoid: [] };
+    const rule = VASTU_RULES[dir] || { element: 'Balanced', ideal: [], avoid: [] };
     if (rule.ideal.includes(room)) {
       total += 10;
-      return { dir, room, status: 'ideal', note: `${room} is well-aligned in ${dir}.` };
+      return { dir, room, status: 'ideal', element: rule.element, note: `${room} is well-aligned in ${dir}.`, remedy: null };
     }
     if (rule.avoid.includes(room)) {
-      return { dir, room, status: 'avoid', note: `${room} in ${dir} may create imbalance; consider relocating or balancing elements.` };
+      const remedy = VASTU_REMEDIES[`${room}|${dir}`] || VASTU_REMEDIES[dir] || 'Keep the space clean, well-lit, and well-ventilated.';
+      return { dir, room, status: 'avoid', element: rule.element, note: `${room} in ${dir} needs attention.`, remedy };
     }
     total += 5;
-    return { dir, room, status: 'neutral', note: `${room} in ${dir} is neutral.` };
+    return { dir, room, status: 'neutral', element: rule.element, note: `${room} in ${dir} is neutral.`, remedy: null };
   });
 
   const score = Math.round((total / (entries.length * 10)) * 100);

@@ -171,13 +171,23 @@ async function init() {
         $('#vScoreOutput').innerHTML = `<p style="color:#d9b877;">Please select at least one room to calculate your Vastu score.</p>`;
         return;
       }
+      const flagged = res.breakdown.filter((b) => b.remedy);
       $('#vScoreOutput').innerHTML = `
         <div class="atl-flip-card" style="margin-top:12px;">
           <span class="atl-badge">Vastu Score: ${res.score}%</span>
           <ul style="padding-left:18px;margin:8px 0 0;">
-            ${res.breakdown.map((b) => `<li><strong>${b.dir} (${b.room}):</strong> ${b.note}</li>`).join('')}
+            ${res.breakdown.map((b) => `<li><strong>${b.dir} (${b.room}):</strong> ${b.note}${b.remedy ? `<br><span style="color:#24484A;"><em>Remedy:</em> ${b.remedy}</span>` : ''}</li>`).join('')}
           </ul>
+          ${flagged.length ? `<button type="button" id="vCopyBtn" class="atl-action-btn" style="margin-top:14px;padding:8px 16px;font-size:0.9rem;">Copy Vastu Report</button>` : ''}
         </div>`;
+      const copyBtn = $('#vCopyBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const text = `Astro Taro Life — Vastu Score: ${res.score}%\n` +
+            flagged.map((b) => `- ${b.dir} (${b.room}): ${b.remedy}`).join('\n');
+          try { await navigator.clipboard.writeText(text); copyBtn.textContent = 'Copied!'; } catch {}
+        });
+      }
     });
   } catch (err) {
     $('#vDetail').innerHTML = `<p style="color:#d9b877;">Unable to load Vastu data.</p>`;
