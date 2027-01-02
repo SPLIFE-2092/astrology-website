@@ -2042,10 +2042,10 @@ import { getDailyPanchang } from '/assets/js/atl-tools-engine.js';
     if (!data) return;
     el.addEventListener('click', function () {
       setTimeout(function () {
-        var titleEl = document.querySelector('.atl-reading__title, .atl-result__title, .atl-hero h2');
-        var lineEl = document.querySelector('.atl-reading__line, .atl-result__line');
+        var titleEl = document.querySelector('.atl-r-name');
+        var lineEl = document.querySelector('.atl-r-mean');
         var ctaEl = document.querySelector('.atl-reading__cta, .atl-result__cta');
-        if (titleEl && titleEl.closest('.atl-hero')) titleEl.textContent = data.title;
+        if (titleEl) titleEl.textContent = data.title;
         if (lineEl) lineEl.textContent = data.line;
         if (ctaEl) { ctaEl.textContent = data.cta; ctaEl.setAttribute('href', data.href); }
       }, 60);
@@ -2070,10 +2070,10 @@ import { getDailyPanchang } from '/assets/js/atl-tools-engine.js';
     if (!data) return;
     el.addEventListener('click', function () {
       setTimeout(function () {
-        var titleEl = document.querySelector('.atl-reading__title, .atl-result__title, .atl-hero h2');
-        var lineEl = document.querySelector('.atl-reading__line, .atl-result__line');
+        var titleEl = document.querySelector('.atl-r-name');
+        var lineEl = document.querySelector('.atl-r-mean');
         var ctaEl = document.querySelector('.atl-reading__cta, .atl-result__cta');
-        if (titleEl && titleEl.closest('.atl-hero')) titleEl.textContent = data.title;
+        if (titleEl) titleEl.textContent = data.title;
         if (lineEl) lineEl.textContent = data.line;
         if (ctaEl) { ctaEl.textContent = data.cta; ctaEl.setAttribute('href', data.href); }
       }, 60);
@@ -2631,10 +2631,10 @@ import { getDailyPanchang } from '/assets/js/atl-tools-engine.js';
     if (!data) return;
     el.addEventListener('click', function () {
       setTimeout(function () {
-        var titleEl = document.querySelector('.atl-reading__title, .atl-result__title, .atl-hero h2');
-        var lineEl = document.querySelector('.atl-reading__line, .atl-result__line');
+        var titleEl = document.querySelector('.atl-r-name');
+        var lineEl = document.querySelector('.atl-r-mean');
         var ctaEl = document.querySelector('.atl-reading__cta, .atl-result__cta');
-        if (titleEl && titleEl.closest('.atl-hero')) titleEl.textContent = data.title;
+        if (titleEl) titleEl.textContent = data.title;
         if (lineEl) lineEl.textContent = data.line;
         if (ctaEl) { ctaEl.textContent = data.cta; ctaEl.setAttribute('href', data.href); }
       }, 60);
