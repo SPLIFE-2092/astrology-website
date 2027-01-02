@@ -390,14 +390,15 @@ body { background: var(--c-night, #0B1F21); }
       </form>
       <div id="kOutput"></div>
 
-      <hr style="border-color:rgba(217,184,119,0.2);margin:32px 0;">
-      <h2>Jyotish Reference Library</h2>
-      <div class="atl-ref-tabs">
-        <button type="button" class="atl-ref-btn is-active" data-ref="bhavas">12 Bhavas (Houses)</button>
-        <button type="button" class="atl-ref-btn" data-ref="grahas">9 Grahas (Planets)</button>
-        <button type="button" class="atl-ref-btn" data-ref="nakshatras">27 Nakshatras</button>
-      </div>
-      <div id="jRefGrid" class="atl-ref-grid"></div>
+      <details class="atl-card-box" style="margin-top:28px;">
+        <summary style="cursor:pointer;font-family:'Marcellus',serif;color:#d9b877;font-size:1.5rem;">Jyotish Reference Library (12 Bhavas, 9 Grahas, 27 Nakshatras)</summary>
+        <div class="atl-ref-tabs">
+          <button type="button" class="atl-ref-btn is-active" data-ref="bhavas">12 Bhavas (Houses)</button>
+          <button type="button" class="atl-ref-btn" data-ref="grahas">9 Grahas (Planets)</button>
+          <button type="button" class="atl-ref-btn" data-ref="nakshatras">27 Nakshatras</button>
+        </div>
+        <div id="jRefGrid" class="atl-ref-grid"></div>
+      </details>
     </section>
 
     <!-- TAB 2: VASTU -->
