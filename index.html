@@ -572,7 +572,7 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
 
   /* Five major-arcana faces, drawn as plain geometry: stars, circles, pillars, rays. */
   var DECK = [
-    { n: 'II', name: 'The High Priestess', mean: 'Inner knowing. Listen below the noise: the answer may already be quiet within you.',
+    { n: 'II', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[0].title : 'Aaj Ka Panchang'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[0].line : 'Daily Vedic Panchang'; },
       art: function () {
         return '<rect x="30" y="78" width="24" height="180" fill="' + INK + '"/><rect x="25" y="70" width="34" height="9" fill="' + INK + '"/><rect x="25" y="256" width="34" height="9" fill="' + INK + '"/>' +
           '<rect x="146" y="78" width="24" height="180" fill="' + GOLD + '"/><rect x="141" y="70" width="34" height="9" fill="' + GOLD + '"/><rect x="141" y="256" width="34" height="9" fill="' + GOLD + '"/>' +
@@ -2035,7 +2035,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
      Elementor > Custom Code. Location: <script type="module">
 import { getDailyPanchang } from '/assets/js/atl-tools-engine.js';
 (function () {
-  var p = getDailyPanchang(new Date());
+  var p = getDailyPanchang(new Date()); window.__atlPanchang = p;
   var cards = document.querySelectorAll('.atl-hero .atl-card');
   cards.forEach(function (el, idx) {
     var data = p.cards[idx];
@@ -2063,7 +2063,7 @@ import { getDailyPanchang } from '/assets/js/atl-tools-engine.js';
      Elementor > Custom Code. Location: <script type="module">
 import { getDailyPanchang } from '/assets/js/atl-tools-engine.js';
 (function () {
-  var p = getDailyPanchang(new Date());
+  var p = getDailyPanchang(new Date()); window.__atlPanchang = p;
   var cards = document.querySelectorAll('.atl-hero .atl-card');
   cards.forEach(function (el, idx) {
     var data = p.cards[idx];
@@ -2624,7 +2624,7 @@ html.atl-cur-on select, html.atl-cur-on select option { cursor: pointer !importa
 <script type="module">
 import { getDailyPanchang } from '/assets/js/atl-tools-engine.js';
 (function () {
-  var p = getDailyPanchang(new Date());
+  var p = getDailyPanchang(new Date()); window.__atlPanchang = p;
   var cards = document.querySelectorAll('.atl-hero .atl-card');
   cards.forEach(function (el, idx) {
     var data = p.cards[idx];
