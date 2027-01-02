@@ -126,3 +126,13 @@ test('Nityakram Puja Library: puja_library.json contract and filterPujas', () =>
   const shankh = filterPujas(pujas, 'shankh', 'all');
   assert.ok(shankh.length >= 1 && shankh[0].title.toLowerCase().includes('shankh'));
 });
+
+test('Nityakram Puja Chapters: 22 lazy-loaded Hindi + Hinglish JSONs', () => {
+  const idx = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/puja_chapters/index.json'), 'utf8'));
+  assert.equal(idx.length, 22);
+  for (const item of idx) {
+    const ch = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/puja_chapters', item.file), 'utf8'));
+    assert.ok(ch.title && Array.isArray(ch.hindi) && ch.hindi.length >= 1);
+    assert.ok(Array.isArray(ch.hinglish) && ch.hinglish.length === ch.hindi.length);
+  }
+});
