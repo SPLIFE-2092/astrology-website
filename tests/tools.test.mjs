@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { calculateLifePath, calculateKundali, drawTarotCards } from '../assets/js/atl-tools-engine.js';
+import { calculateLifePath, calculateKundali, drawTarotCards, calculateVastuScore } from '../assets/js/atl-tools-engine.js';
 
 const root = process.cwd();
 
@@ -70,4 +70,15 @@ test('Tarot Draw: draws requested count with upright/reversed orientation', () =
   const drawn = drawTarotCards(deck, 3);
   assert.equal(drawn.length, 3);
   assert.ok(typeof drawn[0].isReversed === 'boolean');
+});
+
+test('Vastu Score: ideal placements return 100%', () => {
+  const res = calculateVastuScore({
+    NE: 'Prayer Room (Puja)',
+    SE: 'Kitchen',
+    SW: 'Master Bedroom'
+  });
+  assert.equal(res.score, 100);
+  assert.equal(res.selectedCount, 3);
+  assert.equal(res.breakdown[0].status, 'ideal');
 });

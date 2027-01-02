@@ -1,5 +1,5 @@
 /* Astro Taro Life - Interactive Tools Hub UI */
-import { calculateLifePath, calculateKundali, drawTarotCards } from './atl-tools-engine.js';
+import { calculateLifePath, calculateKundali, drawTarotCards, calculateVastuScore } from './atl-tools-engine.js';
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
@@ -144,6 +144,40 @@ async function init() {
         saved[cb.dataset.key] = cb.checked;
         localStorage.setItem('atl_vastu_checklist', JSON.stringify(saved));
       });
+    });
+
+    // 9-Zone Vastu Score Room Selector
+    const zones = [
+      ['NW', 'North-West (Vayavya)'], ['N', 'North (Uttara)'], ['NE', 'North-East (Ishanya)'],
+      ['W', 'West (Paschima)'], ['Center', 'Center (Brahmasthan)'], ['E', 'East (Purva)'],
+      ['SW', 'South-West (Nairutya)'], ['S', 'South (Dakshina)'], ['SE', 'South-East (Agni)']
+    ];
+    const rooms = ['None', 'Prayer Room (Puja)', 'Kitchen', 'Master Bedroom', 'Living Room', 'Study', 'Dining', 'Guest Room', 'Bathroom / Toilet', 'Main Entrance', 'Heavy Storage', 'Open / Brahmasthan'];
+    const savedZones = JSON.parse(localStorage.getItem('atl_vastu_zones') || '{}');
+    $('#vRoomGrid').innerHTML = zones.map(([k, label]) => `
+      <div class="atl-field">
+        <label for="vz_${k}">${label}</label>
+        <select id="vz_${k}" class="atl-zone-sel" data-zone="${k}">
+          ${rooms.map((r) => `<option value="${r}" ${savedZones[k] === r ? 'selected' : ''}>${r}</option>`).join('')}
+        </select>
+      </div>`).join('');
+
+    $('#vScoreBtn').addEventListener('click', () => {
+      const zoneMap = {};
+      $$('.atl-zone-sel').forEach((s) => { zoneMap[s.dataset.zone] = s.value; });
+      localStorage.setItem('atl_vastu_zones', JSON.stringify(zoneMap));
+      const res = calculateVastuScore(zoneMap);
+      if (!res.selectedCount) {
+        $('#vScoreOutput').innerHTML = `<p style="color:#d9b877;">Please select at least one room to calculate your Vastu score.</p>`;
+        return;
+      }
+      $('#vScoreOutput').innerHTML = `
+        <div class="atl-flip-card" style="margin-top:12px;">
+          <span class="atl-badge">Vastu Score: ${res.score}%</span>
+          <ul style="padding-left:18px;margin:8px 0 0;">
+            ${res.breakdown.map((b) => `<li><strong>${b.dir} (${b.room}):</strong> ${b.note}</li>`).join('')}
+          </ul>
+        </div>`;
     });
   } catch (err) {
     $('#vDetail').innerHTML = `<p style="color:#d9b877;">Unable to load Vastu data.</p>`;

@@ -199,3 +199,37 @@ export function drawTarotCards(deck, count = 1) {
     isReversed: Math.random() < 0.35
   }));
 }
+
+const VASTU_RULES = {
+  NE:     { ideal: ['Prayer Room (Puja)', 'Study', 'Living Room', 'Main Entrance'], avoid: ['Kitchen', 'Bathroom / Toilet', 'Heavy Storage'] },
+  E:      { ideal: ['Main Entrance', 'Living Room', 'Study', 'Bathroom / Toilet'], avoid: ['Heavy Storage'] },
+  N:      { ideal: ['Living Room', 'Study', 'Main Entrance'], avoid: ['Kitchen', 'Heavy Storage'] },
+  SE:     { ideal: ['Kitchen'], avoid: ['Prayer Room (Puja)', 'Master Bedroom', 'Bathroom / Toilet'] },
+  S:      { ideal: ['Master Bedroom', 'Heavy Storage'], avoid: ['Prayer Room (Puja)', 'Main Entrance'] },
+  SW:     { ideal: ['Master Bedroom', 'Heavy Storage'], avoid: ['Prayer Room (Puja)', 'Kitchen', 'Bathroom / Toilet'] },
+  W:      { ideal: ['Dining', 'Study', 'Guest Room'], avoid: ['Main Entrance'] },
+  NW:     { ideal: ['Guest Room', 'Bathroom / Toilet', 'Dining'], avoid: ['Master Bedroom', 'Prayer Room (Puja)'] },
+  Center: { ideal: ['Open / Brahmasthan', 'Living Room'], avoid: ['Kitchen', 'Bathroom / Toilet', 'Heavy Storage'] }
+};
+
+export function calculateVastuScore(zoneMap = {}) {
+  const entries = Object.entries(zoneMap).filter(([, room]) => room && room !== 'None');
+  if (!entries.length) return { score: 0, selectedCount: 0, breakdown: [] };
+
+  let total = 0;
+  const breakdown = entries.map(([dir, room]) => {
+    const rule = VASTU_RULES[dir] || { ideal: [], avoid: [] };
+    if (rule.ideal.includes(room)) {
+      total += 10;
+      return { dir, room, status: 'ideal', note: `${room} is well-aligned in ${dir}.` };
+    }
+    if (rule.avoid.includes(room)) {
+      return { dir, room, status: 'avoid', note: `${room} in ${dir} may create imbalance; consider relocating or balancing elements.` };
+    }
+    total += 5;
+    return { dir, room, status: 'neutral', note: `${room} in ${dir} is neutral.` };
+  });
+
+  const score = Math.round((total / (entries.length * 10)) * 100);
+  return { score, selectedCount: entries.length, breakdown };
+}
