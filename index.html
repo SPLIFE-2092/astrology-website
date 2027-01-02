@@ -570,56 +570,68 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
   }
   function pol(cx, cy, r, a) { return [(cx + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)]; }
 
-  /* Five custom Sanatan / Vedic SVG cards: Panchang, Muhurta, Disha Compass, Kalash/Diya, Kundali Chart. */
+  /* Five data-rich Sanatan / Vedic SVG cards powered by live Daily Panchang. */
+  function row(y, lbl, val) {
+    return '<text x="24" y="' + y + '" fill="#7C5E24" font-size="9" font-family="Source Sans 3,sans-serif" font-weight="600">' + lbl + '</text>' +
+      '<text x="176" y="' + y + '" text-anchor="end" fill="' + INK + '" font-size="9.5" font-family="Source Sans 3,sans-serif" font-weight="600">' + val + '</text>';
+  }
+  function pData() { return window.__atlPanchang || { dateStr: '2027-01-03', vara: 'Ravivar', vikramSamvat: 2083, shakaSamvat: 1948, ayana: 'Uttarayana', ritu: 'Shishira', maas: 'Pausha', paksha: 'Krishna', tithi: 'Ekadashi', nakshatra: 'Vishakha', yoga: 'Dhriti', chandraRashi: 'Tula (Libra)', sunrise: '06:46 AM', sunset: '05:14 PM', brahmaMuhurta: '05:10–05:58 AM', abhijitMuhurta: '11:36–12:24 PM', nishitaMuhurta: '11:48–12:36 AM', rahuKaal: '04:30–06:00 PM', dishaShool: 'West' }; }
   var DECK = [
-    { n: 'I', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[0].title : 'Aaj Ka Panchang'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[0].line : 'Daily Vedic Panchang'; },
+    { n: 'I', href: '/tools/#tab-panchang',
+      get name() { return 'Aaj Ka Panchang'; },
+      get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[0].line : 'Daily Vedic Panchang'; },
+      cta: 'OPEN FULL PANCHANG →',
       art: function () {
-        return '<circle cx="100" cy="145" r="64" stroke="' + GL + '" stroke-width=".9"/>' +
-          '<circle cx="100" cy="145" r="36" fill="' + GOLD + '"/>' +
-          '<circle cx="114" cy="136" r="24" fill="' + IV + '" stroke="none"/>' +
-          '<circle cx="100" cy="145" r="76" stroke-dasharray="3 5"/>' +
-          '<path d="M100 60v14M100 216v14M20 145h14M166 145h14"/>' +
-          '<path d="M44 248h112M62 262h76" stroke="' + GL + '"/>';
+        var p = pData();
+        return row(118, 'DINANK', p.dateStr) + row(140, 'DIN (VARA)', p.vara) + row(162, 'V. SAMVAT', p.vikramSamvat + ' / ' + p.shakaSamvat) +
+          row(184, 'MAAS', p.maas + ' ' + p.paksha) + row(206, 'TITHI', p.tithi) + row(228, 'NAKSHATRA', p.nakshatra) + row(250, 'CHANDRA', p.chandraRashi.split(' ')[0]);
       } },
-    { n: 'II', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[1].title : 'Shubh Muhurta'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[1].line : 'Daily Muhurta'; },
+    { n: 'II', href: '/tools/#tab-panchang',
+      get name() { return 'Shubh Muhurta'; },
+      get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[1].line : 'Daily Muhurta'; },
+      cta: 'OPEN FULL PANCHANG →',
       art: function () {
-        var s = '<circle cx="100" cy="150" r="68" stroke-width="1.6"/><circle cx="100" cy="150" r="48" stroke="' + GL + '" stroke-width=".9"/>', i, p, q;
-        for (i = 0; i < 12; i++) { p = pol(100, 150, 48, i * Math.PI / 6); q = pol(100, 150, 68, i * Math.PI / 6); s += '<path d="M' + p[0] + ' ' + p[1] + 'L' + q[0] + ' ' + q[1] + '"/>'; }
-        s += '<circle cx="100" cy="150" r="18" fill="' + GOLD + '"/><path d="M100 150L100 112M100 150L128 164"/>';
-        return s + '<path d="M48 250h104" stroke="' + GL + '"/>';
+        var p = pData();
+        return row(124, 'SURYODAYA', p.sunrise) + row(148, 'SURYAST', p.sunset) + row(172, 'BRAHMA', p.brahmaMuhurta.replace(' AM', '')) +
+          row(196, 'ABHIJIT', p.abhijitMuhurta.replace(' PM', '')) + row(220, 'NISHITA', p.nishitaMuhurta.replace(' AM', '')) + row(244, 'AYANA', p.ayana);
       } },
-    { n: 'III', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[2].title : 'Rahu Kaal & Disha Shool'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[2].line : 'Rahu Kaal'; },
+    { n: 'III', href: '/tools/#tab-panchang',
+      get name() { return 'Rahu Kaal & Disha'; },
+      get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[2].line : 'Rahu Kaal'; },
+      cta: 'VIEW PANCHANG & VASTU →',
       art: function () {
-        return '<circle cx="100" cy="148" r="66" stroke="' + GL + '" stroke-width=".9"/>' +
-          '<polygon points="' + pts(100, 148, 62, 16, 4) + '" fill="' + GOLD + '"/>' +
-          '<polygon points="' + pts(100, 148, 42, 11, 4, Math.PI / 4) + '" fill="' + IV + '" stroke="' + INK + '"/>' +
-          '<circle cx="100" cy="148" r="8" fill="' + INK + '"/>' +
-          '<path d="M52 248h96" stroke="' + GL + '"/>';
+        var p = pData();
+        return row(132, 'RAHU KAAL', p.rahuKaal) + row(160, 'DISHA SHOOL', p.dishaShool + ' Disha') +
+          row(188, 'YOGA', p.yoga) + row(216, 'RITU', p.ritu) + row(244, 'VAR', p.vara);
       } },
-    { n: 'IV', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[3].title : 'Vrat, Parva & Vishesh'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[3].line : 'Vrat & Festival'; },
+    { n: 'IV', href: '/tools/#tab-panchang',
+      get name() { return 'Vrat & Parva'; },
+      get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[3].line : 'Vrat & Festival'; },
+      cta: 'OPEN FULL PANCHANG →',
       art: function () {
-        return '<path d="M100 84c12 18 12 34 0 44c-12-10-12-26 0-44z" fill="' + GOLD + '"/>' +
-          '<path d="M68 148h64l-8 34c-6 18-42 18-48 0z" fill="' + GOLD + '"/>' +
-          '<path d="M62 148c12-10 64-10 76 0"/>' +
-          '<path d="M58 214h84M70 228h60" stroke="' + GL + '"/>' +
-          '<circle cx="100" cy="150" r="72" stroke="' + GL + '" stroke-width=".8" stroke-dasharray="2 4"/>';
+        var p = pData();
+        return row(132, 'MAAS', p.maas) + row(160, 'PAKSHA', p.paksha) + row(188, 'TITHI', p.tithi) +
+          row(216, 'NAKSHATRA', p.nakshatra) + row(244, 'SADHANA', 'Shubh / Vrat');
       } },
-    { n: 'V', get name() { return window.__atlPanchang ? window.__atlPanchang.cards[4].title : 'Sanatan Free Tools'; }, get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[4].line : 'Kundali, Vastu & Tarot'; },
+    { n: 'V', href: '/tools/',
+      get name() { return 'Sanatan Free Tools'; },
+      get mean() { return window.__atlPanchang ? window.__atlPanchang.cards[4].line : 'Kundali, Vastu & Tarot'; },
+      cta: 'OPEN FREE TOOLS →',
       art: function () {
-        return '<rect x="38" y="88" width="124" height="124" rx="2"/>' +
-          '<polygon points="100,88 162,150 100,212 38,150" fill="' + GOLD + '" fill-opacity=".28"/>' +
-          '<path d="M38 88L162 212M162 88L38 212"/>' +
-          '<circle cx="100" cy="150" r="10" fill="' + GOLD + '"/>' +
-          '<path d="M50 246h100" stroke="' + GL + '"/>';
+        return row(132, 'JYOTISH', 'Kundali D-1 / D-9') + row(160, 'DASHA', 'Vimshottari 9-Planet') +
+          row(188, 'VASTU', '9-Zone Score + Fix') + row(216, 'TAROT', '78-Card Reader') + row(244, 'COST', '100% Free');
       } }
   ];
 
   function face(d) {
     return '<svg viewBox="0 0 200 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + d.name + '"><rect x="0" y="0" width="200" height="330" rx="8" fill="' + IV + '"/>' +
       '<rect x="9" y="9" width="182" height="312" rx="3" fill="none" stroke="' + GL + '" stroke-width="1.2"/><rect x="14" y="14" width="172" height="302" rx="2" fill="none" stroke="' + GL + '" stroke-width=".5"/>' +
-      '<text class="atl-fn" x="100" y="42" text-anchor="middle">' + d.n + '</text>' +
-      '<g fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d.art() + '</g>' +
-      '<text class="atl-fm" x="100" y="302" text-anchor="middle"' + (d.name.length > 15 ? ' style="font-size:9.5px;letter-spacing:.06em"' : '') + '>' + d.name.toUpperCase() + '</text></svg>';
+      '<text class="atl-fn" x="100" y="38" text-anchor="middle">' + d.n + '</text>' +
+      '<text class="atl-fm" x="100" y="64" text-anchor="middle" style="font-size:10.5px;letter-spacing:.08em">' + d.name.toUpperCase() + '</text>' +
+      '<line x1="24" y1="78" x2="176" y2="78" stroke="' + GL + '" stroke-width=".8"/>' +
+      '<g>' + d.art() + '</g>' +
+      '<line x1="24" y1="274" x2="176" y2="274" stroke="' + GL + '" stroke-width=".8"/>' +
+      '<text x="100" y="296" text-anchor="middle" fill="#7C5E24" font-size="8.5" font-weight="600" letter-spacing=".08em" font-family="Source Sans 3,sans-serif">' + d.cta + '</text></svg>';
   }
   var LOTUS = ['M150 152C108.4 167.1 44.8 147.5 27.0 116.7C58.4 100.0 122.7 117.1 150 152', 'M150 152C177.3 117.1 241.6 100.0 273.0 116.7C255.2 147.5 191.6 167.1 150 152', 'M150 152C101.4 149.6 44.1 103.0 38.1 64.6C76.9 61.1 135.9 105.5 150 152', 'M150 152C164.1 105.5 223.1 61.1 261.9 64.6C255.9 103.0 198.6 149.6 150 152', 'M150 152C105.6 129.1 67.8 60.9 75.0 22.1C112.2 35.3 152.4 102.1 150 152', 'M150 152C147.6 102.1 187.8 35.3 225.0 22.1C232.2 60.9 194.4 129.1 150 152', 'M150 152C124.0 107.8 125.3 25.6 150.0 -6.0C174.7 25.6 176.0 107.8 150 152'];
   function back() {
@@ -641,6 +653,7 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
     order = DECK.slice();
     cards.forEach(function (c, k) { c.querySelector('.atl-face').innerHTML = face(order[k]) + FOIL; });
   }
+  window.__atlRefreshHeroCards = deal;
 
   var geo = [];
   function layout() {
@@ -708,7 +721,10 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
     setTimeout(function () { try { cards[2].focus({ preventScroll: true }); } catch (e) { } }, 300);
   }
 
-  cards.forEach(function (c, i) { c.addEventListener('click', function () { pick(i); }); });
+  cards.forEach(function (c, i) { c.addEventListener('click', function () {
+    if (picked === i && order[i] && order[i].href) { window.location.href = order[i].href; return; }
+    pick(i);
+  }); });
   reveal.querySelector('.atl-again').addEventListener('click', again);
   window.addEventListener('resize', function () { if (dealt) layout(); else stack(); });
 
@@ -2579,6 +2595,7 @@ import { getDailyPanchang } from '/assets/js/atl-tools-engine.js';
 (function () {
   var p = getDailyPanchang(new Date());
   window.__atlPanchang = p;
+  if (window.__atlRefreshHeroCards) window.__atlRefreshHeroCards();
   var cards = document.querySelectorAll('.atl-hero .atl-card');
   var rName = document.querySelector('.atl-r-name');
   var rMean = document.querySelector('.atl-r-mean');
