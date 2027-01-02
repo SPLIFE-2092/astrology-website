@@ -46,6 +46,23 @@ test('Kundali Engine: returns Lagna, Moon Sign, Sun Sign, Nakshatra, Pada, and 9
   assert.ok(res.nakshatra.pada >= 1 && res.nakshatra.pada <= 4);
   assert.equal(res.dashas.length, 9);
   assert.equal(res.houses.length, 12);
+  assert.equal(res.planets.length, 9);
+  assert.equal(res.houses[0].signNum, res.lagna.signNum);
+});
+
+test('Kundali Engine: AstroSage reference parity (1992-02-13 04:15 Arrah)', () => {
+  const res = calculateKundali({
+    name: 'Sonu Ojha',
+    date: '1992-02-13',
+    time: '04:15',
+    lat: 26.5667,
+    lon: 83.6667,
+    tz: 5.5,
+  });
+  assert.equal(res.lagna.signNum, 9); // Sagittarius
+  assert.equal(res.moon.signNum, 2);  // Taurus
+  assert.equal(res.sun.signNum, 10);  // Capricorn
+  assert.equal(res.nakshatra.name, 'Rohini');
 });
 
 test('Tarot Draw: draws requested count with upright/reversed orientation', () => {

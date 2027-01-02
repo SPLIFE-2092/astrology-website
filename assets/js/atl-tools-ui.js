@@ -19,8 +19,8 @@ function renderNorthIndianSVG(houses) {
   const labels = houses.map((h, i) => {
     const [x, y] = coords[i];
     const pText = h.planets.length ? h.planets.join(' ') : '';
-    return `<text x="${x}" y="${y}" text-anchor="middle" fill="#d9b877" font-size="11" font-family="Source Sans 3, sans-serif">H${h.house}</text>
-            <text x="${x}" y="${y + 14}" text-anchor="middle" fill="#f3ece0" font-size="10">${pText}</text>`;
+    return `<text x="${x}" y="${y - 4}" text-anchor="middle" fill="#d9b877" font-size="12" font-weight="600" font-family="Source Sans 3, sans-serif">${h.signNum}</text>
+            <text x="${x}" y="${y + 13}" text-anchor="middle" fill="#f3ece0" font-size="11" font-family="Source Sans 3, sans-serif">${pText}</text>`;
   }).join('');
 
   return `<svg viewBox="0 0 400 400" style="width:100%;max-width:360px;display:block;margin:0 auto;background:#0b1f21;border:1px solid #d9b877;border-radius:8px;">
@@ -65,7 +65,10 @@ async function init() {
       });
       $('#kOutput').innerHTML = `
         <div class="atl-grid-2">
-          <div class="atl-card-box">${renderNorthIndianSVG(res.houses)}</div>
+          <div class="atl-card-box">
+            <h3 style="text-align:center;margin-bottom:12px;">Lagna Chart (D-1)</h3>
+            ${renderNorthIndianSVG(res.houses)}
+          </div>
           <div class="atl-card-box">
             <h3>Core Details — ${res.name}</h3>
             <p><strong>Lagna (Ascendant):</strong> ${res.lagna.sign} (${res.lagna.deg}°)</p>
@@ -77,6 +80,22 @@ async function init() {
               ${res.dashas.map((d) => `<li><strong>${d.lord}</strong>: ${d.startYear} – ${d.endYear} (${d.years} yrs)</li>`).join('')}
             </ul>
           </div>
+        </div>
+        <div class="atl-card-box" style="margin-top:20px;overflow-x:auto;">
+          <h3>Planetary Positions (Lahiri Ayanamsha: ${res.ayanamsha}°)</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:0.95rem;">
+            <thead><tr style="border-bottom:1px solid rgba(217,184,119,0.3);color:#d9b877;text-align:left;">
+              <th style="padding:8px;">Planet</th><th style="padding:8px;">Sign</th><th style="padding:8px;">Degree</th><th style="padding:8px;">Nakshatra</th><th style="padding:8px;">Pada</th><th style="padding:8px;">House</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+                <td style="padding:8px;"><strong>Lagna</strong></td><td style="padding:8px;">${res.lagna.sign}</td><td style="padding:8px;">${res.lagna.deg}°</td><td style="padding:8px;">${res.lagna.nakshatra}</td><td style="padding:8px;">${res.lagna.pada}</td><td style="padding:8px;">1</td>
+              </tr>
+              ${res.planets.map((p) => `<tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+                <td style="padding:8px;"><strong>${p.name} (${p.code})</strong></td><td style="padding:8px;">${p.sign}</td><td style="padding:8px;">${p.deg}°</td><td style="padding:8px;">${p.nakshatra}</td><td style="padding:8px;">${p.pada}</td><td style="padding:8px;">${p.house}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
         </div>`;
     });
 

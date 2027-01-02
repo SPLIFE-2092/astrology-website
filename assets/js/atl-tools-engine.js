@@ -1,4 +1,4 @@
-/* Astro Taro Life - Pure Frontend Tools Engine (Kundali, Life Path, Tarot) */
+/* Astro Taro Life - Pure Frontend Tools Engine (9-Graha Kundali, Life Path, Tarot) */
 
 const SIGNS = [
   'Mesha (Aries)', 'Vrishabha (Taurus)', 'Mithuna (Gemini)', 'Karka (Cancer)',
@@ -13,15 +13,9 @@ const NAKSHATRAS = [
 ];
 
 const DASHA_ORDER = [
-  { lord: 'Ketu', years: 7 },
-  { lord: 'Venus', years: 20 },
-  { lord: 'Sun', years: 6 },
-  { lord: 'Moon', years: 10 },
-  { lord: 'Mars', years: 7 },
-  { lord: 'Rahu', years: 18 },
-  { lord: 'Jupiter', years: 16 },
-  { lord: 'Saturn', years: 19 },
-  { lord: 'Mercury', years: 17 }
+  { lord: 'Ketu', years: 7 }, { lord: 'Venus', years: 20 }, { lord: 'Sun', years: 6 },
+  { lord: 'Moon', years: 10 }, { lord: 'Mars', years: 7 }, { lord: 'Rahu', years: 18 },
+  { lord: 'Jupiter', years: 16 }, { lord: 'Saturn', years: 19 }, { lord: 'Mercury', years: 17 }
 ];
 
 const LIFE_PATH_CARDS = {
@@ -36,32 +30,61 @@ const LIFE_PATH_CARDS = {
   9: { card: 'The Hermit', strengths: 'Compassion, wisdom, completion, and humanitarian insight.' }
 };
 
-function norm360(deg) {
-  return ((deg % 360) + 360) % 360;
-}
+const D2R = Math.PI / 180;
+const R2D = 180 / Math.PI;
+function norm360(deg) { return ((deg % 360) + 360) % 360; }
 
 function toJulianDay(dateStr, timeStr, tzHours) {
   const [y, m, d] = dateStr.split('-').map(Number);
   const [hh, mm] = (timeStr || '12:00').split(':').map(Number);
   const utHour = hh + mm / 60 - tzHours;
-  let yr = y;
-  let mo = m;
-  if (mo <= 2) {
-    yr -= 1;
-    mo += 12;
-  }
+  let yr = y, mo = m;
+  if (mo <= 2) { yr -= 1; mo += 12; }
   const A = Math.floor(yr / 100);
   const B = 2 - A + Math.floor(A / 4);
   return Math.floor(365.25 * (yr + 4716)) + Math.floor(30.6001 * (mo + 1)) + d + utHour / 24 + B - 1524.5;
+}
+
+const ORBITS = {
+  Earth:   [1.000000, 0.016710, 0.00005, 0.0,      102.93768, 100.46457, 0.9856091],
+  Mercury: [0.387098, 0.205635, 7.00497, 48.33076,  77.45779, 252.25032, 4.0923344],
+  Venus:   [0.723332, 0.006773, 3.39467, 76.67984, 131.60246, 181.97909, 1.6021303],
+  Mars:    [1.523679, 0.093405, 1.84969, 49.55953, 336.05637, 355.43299, 0.5240207],
+  Jupiter: [5.203363, 0.048393, 1.30439,100.47390,  14.72847,  34.40438, 0.0830853],
+  Saturn:  [9.537070, 0.054151, 2.48599,113.66242,  92.59887,  49.94432, 0.0334442]
+};
+
+function helioXYZ(el, d) {
+  const [a, e, inc, Om, wBar, L0, n] = el;
+  const L = norm360(L0 + n * d);
+  const M = norm360(L - wBar) * D2R;
+  let E = M + e * Math.sin(M);
+  for (let k = 0; k < 4; k++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+  const xv = a * (Math.cos(E) - e);
+  const yv = a * Math.sqrt(1 - e * e) * Math.sin(E);
+  const v = Math.atan2(yv, xv);
+  const r = Math.hypot(xv, yv);
+  const w = (wBar - Om) * D2R;
+  const OmR = Om * D2R;
+  const incR = inc * D2R;
+  const x = r * (Math.cos(OmR) * Math.cos(v + w) - Math.sin(OmR) * Math.sin(v + w) * Math.cos(incR));
+  const y = r * (Math.sin(OmR) * Math.cos(v + w) + Math.cos(OmR) * Math.sin(v + w) * Math.cos(incR));
+  return { x, y };
+}
+
+function getNakInfo(lonSid) {
+  const span = 360 / 27;
+  const idx = Math.floor(lonSid / span);
+  const rem = lonSid - idx * span;
+  const pada = Math.min(4, Math.floor(rem / (span / 4)) + 1);
+  return { idx, name: NAKSHATRAS[idx], pada, lord: DASHA_ORDER[idx % 9].lord, rem, span };
 }
 
 export function calculateLifePath(dateStr) {
   const digits = String(dateStr || '').replace(/\D/g, '');
   if (!digits) throw new Error('Invalid date of birth');
   let sum = digits.split('').reduce((acc, ch) => acc + Number(ch), 0);
-  while (sum > 9) {
-    sum = String(sum).split('').reduce((acc, ch) => acc + Number(ch), 0);
-  }
+  while (sum > 9) sum = String(sum).split('').reduce((acc, ch) => acc + Number(ch), 0);
   const info = LIFE_PATH_CARDS[sum] || LIFE_PATH_CARDS[9];
   return { number: sum, card: info.card, strengths: info.strengths };
 }
@@ -69,77 +92,99 @@ export function calculateLifePath(dateStr) {
 export function calculateKundali({ name = 'Seeker', date, time = '12:00', lat = 28.6139, lon = 77.2090, tz = 5.5 }) {
   if (!date) throw new Error('Date of birth is required');
   const jd = toJulianDay(date, time, tz);
-  const T = (jd - 2451545.0) / 36525.0;
+  const d = jd - 2451545.0;
+  const T = d / 36525.0;
 
-  // Lahiri Ayanamsha (approx)
   const ayanamsha = 23.853 + 1.396 * T;
+  const earth = helioXYZ(ORBITS.Earth, d);
+  const sunTrop = norm360(Math.atan2(-earth.y, -earth.x) * R2D);
 
-  // Tropical Sun & Moon longitudes
-  const sunMean = norm360(280.46646 + 36000.76983 * T);
-  const sunAnom = norm360(357.52911 + 35999.05029 * T) * (Math.PI / 180);
-  const sunTrop = norm360(sunMean + 1.914602 * Math.sin(sunAnom) + 0.019993 * Math.sin(2 * sunAnom));
-
-  const moonMean = norm360(218.3165 + 481267.8813 * T);
-  const moonAnom = norm360(134.9634 + 477198.8675 * T) * (Math.PI / 180);
+  const moonMean = norm360(218.3165 + 13.176396 * d);
+  const moonAnom = norm360(134.9634 + 13.064993 * d) * D2R;
   const moonTrop = norm360(moonMean + 6.2886 * Math.sin(moonAnom));
 
-  // Sidereal longitudes
-  const sunSid = norm360(sunTrop - ayanamsha);
-  const moonSid = norm360(moonTrop - ayanamsha);
+  const rahuTrop = norm360(125.0445 - 0.05295377 * d);
+  const ketuTrop = norm360(rahuTrop + 180);
 
-  // Local Sidereal Time & Ascendant (Lagna)
-  const gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0));
-  const lst = norm360(gmst + lon) * (Math.PI / 180);
-  const eps = 23.439291 * (Math.PI / 180);
-  const latRad = lat * (Math.PI / 180);
+  const geoTrop = (planetName) => {
+    const p = helioXYZ(ORBITS[planetName], d);
+    return norm360(Math.atan2(p.y - earth.y, p.x - earth.x) * R2D);
+  };
+
+  const gmst = norm360(280.46061837 + 360.98564736629 * d);
+  const lst = norm360(gmst + lon) * D2R;
+  const eps = 23.439291 * D2R;
+  const latRad = lat * D2R;
   const ascTrop = norm360(
-    Math.atan2(Math.cos(lst), -(Math.sin(lst) * Math.cos(eps) + Math.tan(latRad) * Math.sin(eps))) * (180 / Math.PI)
+    Math.atan2(Math.cos(lst), -(Math.sin(lst) * Math.cos(eps) + Math.tan(latRad) * Math.sin(eps))) * R2D
   );
   const lagnaSid = norm360(ascTrop - ayanamsha);
-
   const lagnaIdx = Math.floor(lagnaSid / 30);
-  const moonIdx = Math.floor(moonSid / 30);
-  const sunIdx = Math.floor(sunSid / 30);
+  const lagnaNak = getNakInfo(lagnaSid);
 
-  // Nakshatra & Pada (each 13°20' = 13.3333°, pada = 3.3333°)
-  const nakSpan = 360 / 27;
-  const nakIdx = Math.floor(moonSid / nakSpan);
-  const nakRem = moonSid - nakIdx * nakSpan;
-  const pada = Math.min(4, Math.floor(nakRem / (nakSpan / 4)) + 1);
+  const rawPlanets = [
+    { code: 'Su', name: 'Sun', trop: sunTrop },
+    { code: 'Mo', name: 'Moon', trop: moonTrop },
+    { code: 'Ma', name: 'Mars', trop: geoTrop('Mars') },
+    { code: 'Me', name: 'Mercury', trop: geoTrop('Mercury') },
+    { code: 'Ju', name: 'Jupiter', trop: geoTrop('Jupiter') },
+    { code: 'Ve', name: 'Venus', trop: geoTrop('Venus') },
+    { code: 'Sa', name: 'Saturn', trop: geoTrop('Saturn') },
+    { code: 'Ra', name: 'Rahu', trop: rahuTrop },
+    { code: 'Ke', name: 'Ketu', trop: ketuTrop }
+  ];
 
-  // Vimshottari Mahadasha
-  const startLordIdx = nakIdx % 9;
-  const fracLeft = 1 - nakRem / nakSpan;
+  const houses = Array.from({ length: 12 }, (_, h) => {
+    const sIdx = (lagnaIdx + h) % 12;
+    return { house: h + 1, signNum: sIdx + 1, sign: SIGNS[sIdx], planets: [] };
+  });
+
+  const planets = rawPlanets.map((p) => {
+    const sid = norm360(p.trop - ayanamsha);
+    const sIdx = Math.floor(sid / 30);
+    const houseIdx = (sIdx - lagnaIdx + 12) % 12;
+    const nak = getNakInfo(sid);
+    houses[houseIdx].planets.push(p.code);
+    return {
+      code: p.code,
+      name: p.name,
+      signNum: sIdx + 1,
+      sign: SIGNS[sIdx],
+      deg: +(sid % 30).toFixed(2),
+      nakshatra: nak.name,
+      pada: nak.pada,
+      house: houseIdx + 1
+    };
+  });
+
+  const moonObj = planets[1];
+  const sunObj = planets[0];
+  const moonSid = norm360(moonTrop - ayanamsha);
+  const moonNak = getNakInfo(moonSid);
+
+  const startLordIdx = moonNak.idx % 9;
+  const fracLeft = 1 - moonNak.rem / moonNak.span;
   const birthYear = Number(date.split('-')[0]);
   let cursorYear = birthYear;
   const dashas = [];
   for (let i = 0; i < 9; i++) {
-    const d = DASHA_ORDER[(startLordIdx + i) % 9];
-    const dur = i === 0 ? +(d.years * fracLeft).toFixed(1) : d.years;
+    const dItem = DASHA_ORDER[(startLordIdx + i) % 9];
+    const dur = i === 0 ? +(dItem.years * fracLeft).toFixed(1) : dItem.years;
     const startY = Math.round(cursorYear);
     cursorYear += dur;
-    dashas.push({ lord: d.lord, startYear: startY, endYear: Math.round(cursorYear), years: dur });
+    dashas.push({ lord: dItem.lord, startYear: startY, endYear: Math.round(cursorYear), years: dur });
   }
-
-  // 12 Bhavas (whole-sign houses from Lagna)
-  const houses = Array.from({ length: 12 }, (_, h) => ({
-    house: h + 1,
-    sign: SIGNS[(lagnaIdx + h) % 12],
-    planets: []
-  }));
-  houses[0].planets.push('Lagna');
-  houses[(sunIdx - lagnaIdx + 12) % 12].planets.push('Su');
-  houses[(moonIdx - lagnaIdx + 12) % 12].planets.push('Mo');
 
   return {
     name,
     ayanamsha: +ayanamsha.toFixed(2),
-    lagna: { sign: SIGNS[lagnaIdx], deg: +(lagnaSid % 30).toFixed(2) },
-    moon: { sign: SIGNS[moonIdx], deg: +(moonSid % 30).toFixed(2) },
-    sun: { sign: SIGNS[sunIdx], deg: +(sunSid % 30).toFixed(2) },
-    nakshatra: { name: NAKSHATRAS[nakIdx], pada, lord: DASHA_ORDER[startLordIdx].lord },
-    dashas,
-    houses
+    lagna: { signNum: lagnaIdx + 1, sign: SIGNS[lagnaIdx], deg: +(lagnaSid % 30).toFixed(2), nakshatra: lagnaNak.name, pada: lagnaNak.pada },
+    moon: { signNum: moonObj.signNum, sign: moonObj.sign, deg: moonObj.deg },
+    sun: { signNum: sunObj.signNum, sign: sunObj.sign, deg: sunObj.deg },
+    nakshatra: { name: moonNak.name, pada: moonNak.pada, lord: moonNak.lord },
+    planets,
+    houses,
+    dashas
   };
 }
 
