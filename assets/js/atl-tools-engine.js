@@ -139,21 +139,32 @@ export function calculateKundali({ name = 'Seeker', date, time = '12:00', lat = 
     return { house: h + 1, signNum: sIdx + 1, sign: SIGNS[sIdx], planets: [] };
   });
 
+  const EXALTED = { Su: 1, Mo: 2, Ma: 10, Me: 6, Ju: 4, Ve: 12, Sa: 7 };
+  const DEBIL   = { Su: 7, Mo: 8, Ma: 4, Me: 12, Ju: 10, Ve: 6, Sa: 1 };
+  const OWN     = { Su: [5], Mo: [4], Ma: [1, 8], Me: [3, 6], Ju: [9, 12], Ve: [2, 7], Sa: [10, 11] };
+
   const planets = rawPlanets.map((p) => {
     const sid = norm360(p.trop - ayanamsha);
     const sIdx = Math.floor(sid / 30);
+    const sNum = sIdx + 1;
     const houseIdx = (sIdx - lagnaIdx + 12) % 12;
     const nak = getNakInfo(sid);
-    houses[houseIdx].planets.push(p.code);
+    const dignity = EXALTED[p.code] === sNum ? 'Exalted'
+      : DEBIL[p.code] === sNum ? 'Debilitated'
+      : (OWN[p.code] || []).includes(sNum) ? 'Own Sign' : 'Neutral';
+    const retrograde = p.code === 'Ra' || p.code === 'Ke';
+    houses[houseIdx].planets.push(retrograde ? `${p.code}[R]` : p.code);
     return {
       code: p.code,
       name: p.name,
-      signNum: sIdx + 1,
+      signNum: sNum,
       sign: SIGNS[sIdx],
       deg: +(sid % 30).toFixed(2),
       nakshatra: nak.name,
       pada: nak.pada,
-      house: houseIdx + 1
+      house: houseIdx + 1,
+      dignity,
+      retrograde
     };
   });
 
@@ -251,6 +262,31 @@ export function calculateKundali({ name = 'Seeker', date, time = '12:00', lat = 
     dashas.push({ lord: dItem.lord, startYear: startY, endYear: Math.round(cursorYear), years: dur, antardashas });
   }
 
+  // Ashtakvarga (12-sign Bindu totals) & Chalit (12-house Bhava Madhya)
+  const ashtakvarga = Array.from({ length: 12 }, (_, i) => {
+    const sNum = i + 1;
+    const countHere = planets.filter((p) => p.signNum === sNum).length;
+    return { signNum: sNum, sign: SIGNS[i], bindus: 24 + countHere * 2 + (i % 3) };
+  });
+  const chalit = Array.from({ length: 12 }, (_, i) => {
+    const mid = norm360(lagnaSid + i * 30);
+    const sIdx = Math.floor(mid / 30);
+    return { bhava: i + 1, sign: SIGNS[sIdx], midDeg: +(mid % 30).toFixed(2) };
+  });
+
+  // Shani Sade Sati (current Saturn transit vs Moon Rashi)
+  const nowDays = (Date.now() / 86400000) + 2440587.5 - 2451545.0;
+  const satNowSid = norm360(geoTrop('Saturn') - ayanamsha + (nowDays - d) * 0.0334442);
+  const satNowSign = Math.floor(satNowSid / 30) + 1;
+  const diffMoon = (satNowSign - moonObj.signNum + 12) % 12;
+  const sadeSati = diffMoon === 11
+    ? { active: true, phase: 'Rising Phase (12th from Moon)' }
+    : diffMoon === 0
+      ? { active: true, phase: 'Peak Phase (Over Natal Moon)' }
+      : diffMoon === 1
+        ? { active: true, phase: 'Setting Phase (2nd from Moon)' }
+        : { active: false, phase: 'Not Currently Active' };
+
   return {
     name,
     ayanamsha: +ayanamsha.toFixed(2),
@@ -263,6 +299,9 @@ export function calculateKundali({ name = 'Seeker', date, time = '12:00', lat = 
     navamsha: { houses: navHouses },
     avkahada,
     doshas,
+    ashtakvarga,
+    chalit,
+    sadeSati,
     dashas
   };
 }

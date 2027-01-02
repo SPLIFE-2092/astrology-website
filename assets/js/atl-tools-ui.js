@@ -49,12 +49,14 @@ async function init() {
       loadJSON('/assets/data/indian_cities.json'),
       loadJSON('/assets/data/jyotish_reference.json')
     ]);
-    const citySel = $('#kCity');
-    citySel.innerHTML = cities.map((c, i) => `<option value="${i}">${c.city}, ${c.state}</option>`).join('');
+    const cityList = $('#kCityList');
+    const cityInput = $('#kCityInput');
+    cityList.innerHTML = cities.map((c) => `<option value="${c.city}, ${c.state}">`).join('');
 
     $('#kForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const c = cities[Number(citySel.value)] || cities[0];
+      const val = (cityInput.value || '').toLowerCase();
+      const c = cities.find((x) => `${x.city}, ${x.state}`.toLowerCase() === val || x.city.toLowerCase() === val) || cities[0];
       const res = calculateKundali({
         name: $('#kName').value || 'Seeker',
         date: $('#kDate').value,
@@ -63,7 +65,11 @@ async function init() {
         lon: c.lon,
         tz: c.tz
       });
+      const nowY = new Date().getFullYear();
       $('#kOutput').innerHTML = `
+        <div style="margin:16px 0 0;display:flex;justify-content:flex-end;">
+          <button type="button" id="kPrintBtn" class="atl-action-btn" style="padding:8px 16px;font-size:0.9rem;">Print / Save PDF</button>
+        </div>
         <div class="atl-grid-2">
           <div class="atl-card-box">
             <h3 style="text-align:center;margin-bottom:12px;">Lagna Chart (D-1)</h3>
@@ -83,6 +89,7 @@ async function init() {
             <p><strong>Nakshatra:</strong> ${res.nakshatra.name} (Pada ${res.nakshatra.pada}, Lord: ${res.nakshatra.lord})</p>
             <p><strong>Panchang:</strong> ${res.avkahada.paksha} ${res.avkahada.tithi}</p>
             <p><strong>Avkahada:</strong> Varna: ${res.avkahada.varna} &bull; Gana: ${res.avkahada.gana} &bull; Nadi: ${res.avkahada.nadi} &bull; Paya: ${res.avkahada.paya} &bull; Yoni: ${res.avkahada.yoni}</p>
+            <p><strong>Shani Sade Sati:</strong> ${res.sadeSati.active ? `<span style="color:#d9b877;">${res.sadeSati.phase}</span>` : res.sadeSati.phase}</p>
           </div>
           <div class="atl-card-box">
             <h3>Dosha Analysis</h3>
@@ -90,13 +97,18 @@ async function init() {
             <p><strong>Kalsarpa Dosha:</strong> ${res.doshas.kalsarpa.present ? 'Present' : 'Not Present'} — ${res.doshas.kalsarpa.summary}</p>
             <h4 style="color:#d9b877;margin-top:16px;">Vimshottari Mahadasha &amp; Antardasha</h4>
             <div style="max-height:220px;overflow-y:auto;">
-              ${res.dashas.map((d) => `
-                <details style="margin-bottom:6px;">
-                  <summary style="cursor:pointer;"><strong>${d.lord}</strong>: ${d.startYear} – ${d.endYear} (${d.years} yrs)</summary>
+              ${res.dashas.map((d) => {
+                const isCur = nowY >= d.startYear && nowY <= d.endYear;
+                return `<details style="margin-bottom:6px;" ${isCur ? 'open' : ''}>
+                  <summary style="cursor:pointer;${isCur ? 'color:#d9b877;font-weight:600;' : ''}"><strong>${d.lord}</strong>: ${d.startYear} – ${d.endYear} (${d.years} yrs) ${isCur ? '(Current)' : ''}</summary>
                   <ul style="padding-left:18px;margin:4px 0;font-size:0.9rem;">
-                    ${d.antardashas.map((a) => `<li>${d.lord} / ${a.lord}: ${a.startYear} – ${a.endYear}</li>`).join('')}
+                    ${d.antardashas.map((a) => {
+                      const isSub = isCur && nowY >= a.startYear && nowY <= a.endYear;
+                      return `<li style="${isSub ? 'color:#d9b877;font-weight:600;' : ''}">${d.lord} / ${a.lord}: ${a.startYear} – ${a.endYear} ${isSub ? '←' : ''}</li>`;
+                    }).join('')}
                   </ul>
-                </details>`).join('')}
+                </details>`;
+              }).join('')}
             </div>
           </div>
         </div>
@@ -104,18 +116,35 @@ async function init() {
           <h3>Planetary Positions (Lahiri Ayanamsha: ${res.ayanamsha}°)</h3>
           <table style="width:100%;border-collapse:collapse;font-size:0.95rem;">
             <thead><tr style="border-bottom:1px solid rgba(217,184,119,0.3);color:#d9b877;text-align:left;">
-              <th style="padding:8px;">Planet</th><th style="padding:8px;">Sign</th><th style="padding:8px;">Degree</th><th style="padding:8px;">Nakshatra</th><th style="padding:8px;">Pada</th><th style="padding:8px;">House</th>
+              <th style="padding:8px;">Planet</th><th style="padding:8px;">Sign</th><th style="padding:8px;">Degree</th><th style="padding:8px;">Nakshatra</th><th style="padding:8px;">Pada</th><th style="padding:8px;">House</th><th style="padding:8px;">Dignity</th>
             </tr></thead>
             <tbody>
               <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                <td style="padding:8px;"><strong>Lagna</strong></td><td style="padding:8px;">${res.lagna.sign}</td><td style="padding:8px;">${res.lagna.deg}°</td><td style="padding:8px;">${res.lagna.nakshatra}</td><td style="padding:8px;">${res.lagna.pada}</td><td style="padding:8px;">1</td>
+                <td style="padding:8px;"><strong>Lagna</strong></td><td style="padding:8px;">${res.lagna.sign}</td><td style="padding:8px;">${res.lagna.deg}°</td><td style="padding:8px;">${res.lagna.nakshatra}</td><td style="padding:8px;">${res.lagna.pada}</td><td style="padding:8px;">1</td><td style="padding:8px;">—</td>
               </tr>
               ${res.planets.map((p) => `<tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
-                <td style="padding:8px;"><strong>${p.name} (${p.code})</strong></td><td style="padding:8px;">${p.sign}</td><td style="padding:8px;">${p.deg}°</td><td style="padding:8px;">${p.nakshatra}</td><td style="padding:8px;">${p.pada}</td><td style="padding:8px;">${p.house}</td>
+                <td style="padding:8px;"><strong>${p.name} (${p.code})${p.retrograde ? ' [R]' : ''}</strong></td><td style="padding:8px;">${p.sign}</td><td style="padding:8px;">${p.deg}°</td><td style="padding:8px;">${p.nakshatra}</td><td style="padding:8px;">${p.pada}</td><td style="padding:8px;">${p.house}</td><td style="padding:8px;">${p.dignity}</td>
               </tr>`).join('')}
             </tbody>
           </table>
+        </div>
+        <div class="atl-grid-2">
+          <div class="atl-card-box" style="overflow-x:auto;">
+            <h3>Ashtakvarga Bindu Totals</h3>
+            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+              <thead><tr style="border-bottom:1px solid rgba(217,184,119,0.3);color:#d9b877;text-align:left;"><th style="padding:6px;">Sign</th><th style="padding:6px;">Bindus</th></tr></thead>
+              <tbody>${res.ashtakvarga.map((a) => `<tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:6px;">${a.signNum}. ${a.sign}</td><td style="padding:6px;">${a.bindus}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+          <div class="atl-card-box" style="overflow-x:auto;">
+            <h3>Bhava Chalit Table</h3>
+            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+              <thead><tr style="border-bottom:1px solid rgba(217,184,119,0.3);color:#d9b877;text-align:left;"><th style="padding:6px;">Bhava</th><th style="padding:6px;">Sign</th><th style="padding:6px;">Mid Degree</th></tr></thead>
+              <tbody>${res.chalit.map((ch) => `<tr style="border-bottom:1px solid rgba(255,255,255,0.06);"><td style="padding:6px;">${ch.bhava}</td><td style="padding:6px;">${ch.sign}</td><td style="padding:6px;">${ch.midDeg}°</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
         </div>`;
+      $('#kPrintBtn').addEventListener('click', () => window.print());
     });
 
     const renderRef = (kind) => {

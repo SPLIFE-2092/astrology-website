@@ -46,3 +46,9 @@
 .atl-ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
 
 @keyframes atlFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+@media print {
+  header, footer, .atl-tabs, #kForm, .atl-action-btn, .atl-ref-tabs, #jRefGrid, .atl-fx { display: none !important; }
+  .atl-hub, .atl-panel, .atl-card-box { background: #fff !important; color: #111 !important; border-color: #ccc !important; padding: 8px !important; }
+  h1, h2, h3, h4, strong { color: #000 !important; }
+}

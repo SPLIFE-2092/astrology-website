@@ -68,6 +68,10 @@ test('Kundali Engine: AstroSage reference parity (1992-02-13 04:15 Arrah)', () =
   assert.equal(typeof res.doshas.manglik.present, 'boolean');
   assert.equal(typeof res.doshas.kalsarpa.present, 'boolean');
   assert.equal(res.dashas[0].antardashas.length, 9);
+  assert.ok(res.planets[0].dignity);
+  assert.equal(res.ashtakvarga.length, 12);
+  assert.equal(res.chalit.length, 12);
+  assert.ok(res.sadeSati && typeof res.sadeSati.active === 'boolean');
 });
 
 test('Tarot Draw: draws requested count with upright/reversed orientation', () => {
