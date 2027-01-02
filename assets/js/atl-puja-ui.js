@@ -15,7 +15,7 @@ async function init() {
     const bookmarks = JSON.parse(localStorage.getItem('atl_puja_bookmarks') || '{}');
 
     const render = () => {
-      const q = $('#pSearch').value || '';
+      const q = $('#pSearch') ? $('#pSearch').value : '';
       const filtered = filterPujas(pujas, q, activeCat);
       if (!filtered.length) {
         listEl.innerHTML = `<p style="color:#d9b877;text-align:center;">No matching puja found. Try another keyword.</p>`;
@@ -61,7 +61,7 @@ async function init() {
       });
     });
 
-    $('#pSearch').addEventListener('input', render);
+    if ($('#pSearch')) $('#pSearch').addEventListener('input', render);
     render();
   } catch (err) {
     listEl.innerHTML = `<p style="color:#d9b877;">Unable to load Nityakram Puja Library. Please refresh.</p>`;
