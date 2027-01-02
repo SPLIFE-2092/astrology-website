@@ -14,7 +14,9 @@ test('Data contracts: tarot_deck.json has 78 cards', () => {
 
 test('Data contracts: indian_cities.json, jyotish_reference.json, vastu_directions.json', () => {
   const cities = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/indian_cities.json'), 'utf8'));
-  assert.ok(cities.length >= 20);
+  assert.ok(cities.length >= 60);
+  assert.ok(cities.some((c) => c.city.includes('Purulia')));
+  assert.ok(cities.some((c) => c.city.includes('Arrah')));
   const jyotish = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/jyotish_reference.json'), 'utf8'));
   assert.equal(jyotish.bhavas.length, 12);
   assert.equal(jyotish.grahas.length, 9);

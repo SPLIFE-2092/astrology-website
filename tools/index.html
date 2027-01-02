@@ -383,6 +383,8 @@ body { background: var(--c-night, #0B1F21); }
           <div class="atl-field"><label for="kDate">Date of Birth</label><input id="kDate" type="date" required value="1995-08-15"></div>
           <div class="atl-field"><label for="kTime">Exact Time of Birth</label><input id="kTime" type="time" required value="10:30"></div>
           <div class="atl-field"><label for="kCityInput">Birth City (IST +05:30)</label><input id="kCityInput" list="kCityList" value="New Delhi, Delhi" placeholder="Type city name..."><datalist id="kCityList"></datalist></div>
+          <div class="atl-field"><label for="kLat">Latitude (°N)</label><input id="kLat" type="number" step="0.0001" value="28.6139"></div>
+          <div class="atl-field"><label for="kLon">Longitude (°E)</label><input id="kLon" type="number" step="0.0001" value="77.2090"></div>
         </div>
         <button type="submit" class="atl-action-btn">Generate Kundali</button>
       </form>

@@ -51,18 +51,33 @@ async function init() {
     ]);
     const cityList = $('#kCityList');
     const cityInput = $('#kCityInput');
+    const latInput = $('#kLat');
+    const lonInput = $('#kLon');
     cityList.innerHTML = cities.map((c) => `<option value="${c.city}, ${c.state}">`).join('');
+
+    const findCity = (val) => {
+      const q = (val || '').toLowerCase();
+      return cities.find((x) => `${x.city}, ${x.state}`.toLowerCase() === q || x.city.toLowerCase() === q);
+    };
+    cityInput.addEventListener('change', () => {
+      const match = findCity(cityInput.value);
+      if (match) {
+        latInput.value = match.lat;
+        lonInput.value = match.lon;
+      }
+    });
 
     $('#kForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const val = (cityInput.value || '').toLowerCase();
-      const c = cities.find((x) => `${x.city}, ${x.state}`.toLowerCase() === val || x.city.toLowerCase() === val) || cities[0];
+      const c = findCity(cityInput.value) || cities[0];
+      const lat = parseFloat(latInput.value) || c.lat;
+      const lon = parseFloat(lonInput.value) || c.lon;
       const res = calculateKundali({
         name: $('#kName').value || 'Seeker',
         date: $('#kDate').value,
         time: $('#kTime').value,
-        lat: c.lat,
-        lon: c.lon,
+        lat,
+        lon,
         tz: c.tz
       });
       const nowY = new Date().getFullYear();
