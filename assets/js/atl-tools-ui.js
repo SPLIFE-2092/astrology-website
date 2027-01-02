@@ -164,11 +164,11 @@ async function init() {
 
     const renderRef = (kind) => {
       const items = refData[kind] || [];
-      $('#jRefGrid').innerHTML = items.map((item) => `
-        <div class="atl-card-box">
-          <strong>${item.num ? item.num + '. ' : ''}${item.name}</strong>
-          <p style="margin:6px 0 0;font-size:0.9rem;opacity:0.9;">${item.domain || item.nature || ('Lord: ' + item.lord)}</p>
-        </div>`).join('');
+      $('#jRefGrid').innerHTML = items.map((item, idx) => `
+        <details class="atl-card-box" ${idx === 0 ? 'open' : ''}>
+          <summary style="cursor:pointer;font-weight:600;color:#d9b877;">${item.num ? item.num + '. ' : ''}${item.name}</summary>
+          <p style="margin:8px 0 0;font-size:0.95rem;opacity:0.9;">${item.domain || item.nature || ('Lord: ' + item.lord)}</p>
+        </details>`).join('');
     };
     renderRef('bhavas');
     $$('.atl-ref-btn').forEach((b) => b.addEventListener('click', () => {
