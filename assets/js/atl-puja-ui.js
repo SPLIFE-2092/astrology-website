@@ -66,66 +66,6 @@ async function init() {
   } catch (err) {
     listEl.innerHTML = `<p style="color:#d9b877;">Unable to load Nityakram Puja Library. Please refresh.</p>`;
   }
-
-  // Lazy-loaded 22-Chapter Hindi + Hinglish Reader
-  const chContainer = $('#pChapters');
-  if (chContainer) {
-    try {
-      const idxRes = await fetch('/assets/data/puja_chapters/index.json');
-      if (!idxRes.ok) throw new Error('Failed to load chapter index');
-      const chapters = await idxRes.json();
-      const cache = {};
-      let activeLang = 'hindi';
-
-      const renderChapterBody = (ch, bodyEl) => {
-        const paras = ch[activeLang] || ch.hindi || [];
-        bodyEl.innerHTML = paras.map((p) => `<p style="margin:0 0 12px;line-height:1.75;">${p}</p>`).join('');
-      };
-
-      chContainer.innerHTML = chapters.map((c) => {
-        const numPad = String(c.num).padStart(2, '0');
-        return `<details class="atl-card-box atl-ch-item" data-file="${c.file}" style="margin-bottom:12px;">
-          <summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;">
-            <span style="font-family:'Marcellus',serif;color:#d9b877;font-size:1.1rem;">${numPad}. ${c.title}</span>
-            <a href="/puja/chapter-${numPad}/" style="font-size:0.85rem;color:#d9b877;white-space:nowrap;" onclick="event.stopPropagation();">Open Page &rarr;</a>
-          </summary>
-          <div class="atl-ch-body" style="margin-top:12px;color:#f3ece0;"><p style="opacity:0.75;">Loading chapter...</p></div>
-        </details>`;
-      }).join('');
-
-      $$('.atl-ch-item', chContainer).forEach((det) => {
-        det.addEventListener('toggle', async () => {
-          if (!det.open) return;
-          const file = det.dataset.file;
-          const bodyEl = $('.atl-ch-body', det);
-          if (!cache[file]) {
-            try {
-              const r = await fetch(`/assets/data/puja_chapters/${file}`);
-              cache[file] = await r.json();
-            } catch {
-              bodyEl.innerHTML = `<p style="color:#d9b877;">Failed to load chapter.</p>`;
-              return;
-            }
-          }
-          renderChapterBody(cache[file], bodyEl);
-        });
-      });
-
-      $$('[data-lang]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          $$('[data-lang]').forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          activeLang = btn.dataset.lang;
-          $$('.atl-ch-item[open]', chContainer).forEach((det) => {
-            const ch = cache[det.dataset.file];
-            if (ch) renderChapterBody(ch, $('.atl-ch-body', det));
-          });
-        });
-      });
-    } catch {
-      chContainer.innerHTML = `<p style="color:#d9b877;">Unable to load chapters.</p>`;
-    }
-  }
 }
 
 init();
