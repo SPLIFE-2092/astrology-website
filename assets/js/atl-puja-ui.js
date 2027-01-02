@@ -82,11 +82,16 @@ async function init() {
         bodyEl.innerHTML = paras.map((p) => `<p style="margin:0 0 12px;line-height:1.75;">${p}</p>`).join('');
       };
 
-      chContainer.innerHTML = chapters.map((c) => `
-        <details class="atl-card-box atl-ch-item" data-file="${c.file}" style="margin-bottom:12px;">
-          <summary style="cursor:pointer;font-family:'Marcellus',serif;color:#d9b877;font-size:1.1rem;">${String(c.num).padStart(2, '0')}. ${c.title}</summary>
+      chContainer.innerHTML = chapters.map((c) => {
+        const numPad = String(c.num).padStart(2, '0');
+        return `<details class="atl-card-box atl-ch-item" data-file="${c.file}" style="margin-bottom:12px;">
+          <summary style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-family:'Marcellus',serif;color:#d9b877;font-size:1.1rem;">${numPad}. ${c.title}</span>
+            <a href="/puja/chapter-${numPad}/" style="font-size:0.85rem;color:#d9b877;white-space:nowrap;" onclick="event.stopPropagation();">Open Page &rarr;</a>
+          </summary>
           <div class="atl-ch-body" style="margin-top:12px;color:#f3ece0;"><p style="opacity:0.75;">Loading chapter...</p></div>
-        </details>`).join('');
+        </details>`;
+      }).join('');
 
       $$('.atl-ch-item', chContainer).forEach((det) => {
         det.addEventListener('toggle', async () => {

@@ -134,5 +134,7 @@ test('Nityakram Puja Chapters: 22 lazy-loaded Hindi + Hinglish JSONs', () => {
     const ch = JSON.parse(fs.readFileSync(path.join(root, 'assets/data/puja_chapters', item.file), 'utf8'));
     assert.ok(ch.title && Array.isArray(ch.hindi) && ch.hindi.length >= 1);
     assert.ok(Array.isArray(ch.hinglish) && ch.hinglish.length === ch.hindi.length);
+    const pagePath = path.join(root, 'puja', `chapter-${String(item.num).padStart(2, '0')}`, 'index.html');
+    assert.ok(fs.existsSync(pagePath), `Missing ${pagePath}`);
   }
 });
