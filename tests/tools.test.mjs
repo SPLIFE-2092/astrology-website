@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { calculateLifePath, calculateKundali, drawTarotCards, calculateVastuScore, getDailyPanchang } from '../assets/js/atl-tools-engine.js';
+import { calculateLifePath, calculateKundali, drawTarotCards, calculateVastuScore, getDailyPanchang, formatPanchangWhatsApp } from '../assets/js/atl-tools-engine.js';
 
 const root = process.cwd();
 
@@ -113,4 +113,8 @@ test('Daily Panchang: returns Vikram Samvat, Tithi, Nakshatra, Rahu Kaal, and 5 
   assert.equal(p.vara, 'Ravivar');
   assert.ok(p.tithi && p.nakshatra && p.rahuKaal && p.dishaShool);
   assert.equal(p.cards.length, 5);
+
+  const wa = formatPanchangWhatsApp(p);
+  assert.ok(wa.includes('Vikram Samvat') && wa.includes('2083'));
+  assert.ok(wa.includes('Rahu Kaal') && wa.includes('Disha Shool'));
 });

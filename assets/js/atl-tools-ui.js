@@ -1,5 +1,5 @@
 /* Astro Taro Life - Interactive Tools Hub UI */
-import { calculateLifePath, calculateKundali, drawTarotCards, calculateVastuScore } from './atl-tools-engine.js';
+import { calculateLifePath, calculateKundali, drawTarotCards, calculateVastuScore, getDailyPanchang, formatPanchangWhatsApp } from './atl-tools-engine.js';
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
@@ -33,15 +33,53 @@ function renderNorthIndianSVG(houses) {
 }
 
 async function init() {
-  // Tab switching
-  $$('.atl-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      $$('.atl-tab').forEach((b) => b.classList.remove('is-active'));
-      $$('.atl-panel').forEach((p) => p.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      $(`#${btn.dataset.tab}`).classList.add('is-active');
+  // Tab switching (+ hash support e.g. #tab-panchang)
+  const activateTab = (tabId) => {
+    const btn = $(`.atl-tab[data-tab="${tabId}"]`);
+    const panel = $(`#${tabId}`);
+    if (!btn || !panel) return;
+    $$('.atl-tab').forEach((b) => b.classList.remove('is-active'));
+    $$('.atl-panel').forEach((p) => p.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    panel.classList.add('is-active');
+  };
+  $$('.atl-tab').forEach((btn) => btn.addEventListener('click', () => activateTab(btn.dataset.tab)));
+  if (location.hash && location.hash.startsWith('#tab-')) activateTab(location.hash.slice(1));
+
+  // Aaj Ka Panchang Tab
+  const pan = getDailyPanchang(new Date());
+  const panOut = $('#panchangOutput');
+  if (panOut) {
+    panOut.innerHTML = `
+      <div class="atl-grid-2">
+        <div class="atl-card-box">
+          <h3>Samvat, Maas &amp; Tithi</h3>
+          <p><strong>Dinank (Date):</strong> ${pan.dateStr} (${pan.vara})</p>
+          <p><strong>Vikram Samvat:</strong> ${pan.vikramSamvat} &bull; <strong>Shaka:</strong> ${pan.shakaSamvat}</p>
+          <p><strong>Ayana:</strong> ${pan.ayana} &bull; <strong>Ritu:</strong> ${pan.ritu}</p>
+          <p><strong>Maas &amp; Paksha:</strong> ${pan.maas} ${pan.paksha}</p>
+          <p><strong>Tithi:</strong> ${pan.tithi}</p>
+          <p><strong>Nakshatra:</strong> ${pan.nakshatra} &bull; <strong>Yoga:</strong> ${pan.yoga}</p>
+          <p><strong>Chandra Rashi:</strong> ${pan.chandraRashi}</p>
+        </div>
+        <div class="atl-card-box">
+          <h3>Shubh Muhurta &amp; Rahu Kaal</h3>
+          <p><strong>Suryodaya:</strong> ${pan.sunrise} &bull; <strong>Suryast:</strong> ${pan.sunset}</p>
+          <p><strong>Brahma Muhurta:</strong> ${pan.brahmaMuhurta}</p>
+          <p><strong>Abhijit Muhurta:</strong> ${pan.abhijitMuhurta}</p>
+          <p><strong>Nishita Muhurta:</strong> ${pan.nishitaMuhurta}</p>
+          <p><strong>Rahu Kaal:</strong> ${pan.rahuKaal}</p>
+          <p><strong>Disha Shool:</strong> ${pan.dishaShool} disha</p>
+          <button type="button" id="pCopyWaBtn" class="atl-action-btn" style="margin-top:12px;">Copy for WhatsApp</button>
+        </div>
+      </div>`;
+    $('#pCopyWaBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(formatPanchangWhatsApp(pan));
+        $('#pCopyWaBtn').textContent = 'Copied for WhatsApp!';
+      } catch {}
     });
-  });
+  }
 
   // 1. Jyotish: Cities + Kundali + Reference Library
   try {

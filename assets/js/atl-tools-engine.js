@@ -454,3 +454,24 @@ export function getDailyPanchang(dateObj = new Date()) {
 
   return result;
 }
+
+export function formatPanchangWhatsApp(p) {
+  return [
+    '*🌞~ वैदिक हिन्दू पंचांग (Vedic Panchang) ~🌞*',
+    `*⛅ Dinank (Date):* ${p.dateStr}`,
+    `*⛅ Din (Vara):* ${p.vara}`,
+    `*⛅ Vikram Samvat:* ${p.vikramSamvat} | *Shaka:* ${p.shakaSamvat}`,
+    `*⛅ Ayana:* ${p.ayana} | *Ritu:* ${p.ritu}`,
+    `*⛅ Maas:* ${p.maas} | *Paksha:* ${p.paksha}`,
+    `*🌥️ Tithi:* ${p.tithi}`,
+    `*⛅ Nakshatra:* ${p.nakshatra} | *Yoga:* ${p.yoga}`,
+    `*🌄 Chandra Rashi:* ${p.chandraRashi}`,
+    `*⛅ Suryodaya:* ${p.sunrise} | *Suryast:* ${p.sunset}`,
+    `*⛅ Brahma Muhurta:* ${p.brahmaMuhurta}`,
+    `*⛅ Abhijit Muhurta:* ${p.abhijitMuhurta}`,
+    `*⛅ Nishita Muhurta:* ${p.nishitaMuhurta}`,
+    `*⛅ Rahu Kaal:* ${p.rahuKaal}`,
+    `*⛅ Disha Shool:* ${p.dishaShool} disha`,
+    '🙏 *Astro Taro Life — https://astro.sonuojha.com*'
+  ].join('\n');
+}

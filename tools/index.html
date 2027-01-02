@@ -370,6 +370,7 @@ body { background: var(--c-night, #0B1F21); }
 
     <div class="atl-tabs" role="tablist">
       <button type="button" class="atl-tab is-active" data-tab="tab-jyotish">Jyotish (Kundali &amp; Dasha)</button>
+      <button type="button" class="atl-tab" data-tab="tab-panchang">Aaj Ka Panchang</button>
       <button type="button" class="atl-tab" data-tab="tab-vastu">Vastu Shastra Compass</button>
       <button type="button" class="atl-tab" data-tab="tab-tarot">Tarot &amp; Life Path</button>
     </div>
@@ -401,7 +402,13 @@ body { background: var(--c-night, #0B1F21); }
       </details>
     </section>
 
-    <!-- TAB 2: VASTU -->
+    <!-- TAB 2: PANCHANG -->
+    <section id="tab-panchang" class="atl-panel">
+      <h2>Aaj Ka Vedic Hindu Panchang (Hinglish)</h2>
+      <div id="panchangOutput"></div>
+    </section>
+
+    <!-- TAB 3: VASTU -->
     <section id="tab-vastu" class="atl-panel">
       <h2>8-Direction Vastu Compass &amp; Room Placement</h2>
       <div class="atl-grid-2">

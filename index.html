@@ -387,7 +387,7 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
         <div class="atl-reveal" aria-hidden="true">
           <p class="atl-r-name"></p>
           <p class="atl-r-mean"></p>
-          <p class="atl-r-ask">What does it mean for you? A reading can explore it.</p>
+          <p class="atl-r-ask">Daily Vedic Panchang — calculated live in IST.</p>
           <div class="atl-actions">
             <a class="atl-btn" href="/request-appointment/">Request an appointment</a>
             <button type="button" class="atl-again">Draw again</button>
@@ -641,7 +641,6 @@ Future reading</span> <span class="atl-line" style="--d:.28s">in <em>India<svg c
 
   function deal() {
     order = DECK.slice();
-    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
     cards.forEach(function (c, k) { c.querySelector('.atl-face').innerHTML = face(order[k]) + FOIL; });
   }
 
