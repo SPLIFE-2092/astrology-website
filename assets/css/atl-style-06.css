@@ -17,9 +17,11 @@
   list-style: none;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
-.menu-item-has-children:hover > .sub-menu,
-.menu-item-has-children:focus-within > .sub-menu {
-  display: block;
+.menu-item-has-children:hover > ul.sub-menu,
+.menu-item-has-children:focus-within > ul.sub-menu {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 .menu-item-has-children > .sub-menu li a {
   display: block;
