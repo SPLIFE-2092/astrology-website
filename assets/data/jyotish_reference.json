@@ -1,0 +1,239 @@
+{
+  "bhavas": [
+    {
+      "num": 1,
+      "name": "Tanu Bhava",
+      "domain": "Self, body, temperament, vitality"
+    },
+    {
+      "num": 2,
+      "name": "Dhana Bhava",
+      "domain": "Wealth, speech, family, values"
+    },
+    {
+      "num": 3,
+      "name": "Sahaja Bhava",
+      "domain": "Courage, siblings, communication, effort"
+    },
+    {
+      "num": 4,
+      "name": "Sukha Bhava",
+      "domain": "Home, mother, inner peace, vehicles"
+    },
+    {
+      "num": 5,
+      "name": "Putra Bhava",
+      "domain": "Intellect, creativity, children, mantra"
+    },
+    {
+      "num": 6,
+      "name": "Ari Bhava",
+      "domain": "Service, health, daily routine, obstacles"
+    },
+    {
+      "num": 7,
+      "name": "Yuvati Bhava",
+      "domain": "Partnership, marriage, contracts, public"
+    },
+    {
+      "num": 8,
+      "name": "Randhra Bhava",
+      "domain": "Transformation, longevity, research, occult"
+    },
+    {
+      "num": 9,
+      "name": "Dharma Bhava",
+      "domain": "Wisdom, fortune, teachers, long journeys"
+    },
+    {
+      "num": 10,
+      "name": "Karma Bhava",
+      "domain": "Career, status, action, public duty"
+    },
+    {
+      "num": 11,
+      "name": "Labha Bhava",
+      "domain": "Gains, aspirations, networks, elder siblings"
+    },
+    {
+      "num": 12,
+      "name": "Vyaya Bhava",
+      "domain": "Release, moksha, sleep, foreign lands"
+    }
+  ],
+  "grahas": [
+    {
+      "name": "Surya (Sun)",
+      "nature": "Soul, authority, vitality, father"
+    },
+    {
+      "name": "Chandra (Moon)",
+      "nature": "Mind, emotions, mother, nourishment"
+    },
+    {
+      "name": "Mangala (Mars)",
+      "nature": "Energy, courage, action, land"
+    },
+    {
+      "name": "Budha (Mercury)",
+      "nature": "Intellect, speech, trade, analysis"
+    },
+    {
+      "name": "Guru (Jupiter)",
+      "nature": "Wisdom, dharma, expansion, grace"
+    },
+    {
+      "name": "Shukra (Venus)",
+      "nature": "Harmony, art, relationships, comfort"
+    },
+    {
+      "name": "Shani (Saturn)",
+      "nature": "Discipline, karma, endurance, time"
+    },
+    {
+      "name": "Rahu",
+      "nature": "Desire, innovation, unconventional paths"
+    },
+    {
+      "name": "Ketu",
+      "nature": "Detachment, intuition, spiritual insight"
+    }
+  ],
+  "nakshatras": [
+    {
+      "num": 1,
+      "name": "Ashwini",
+      "lord": "Ketu"
+    },
+    {
+      "num": 2,
+      "name": "Bharani",
+      "lord": "Venus"
+    },
+    {
+      "num": 3,
+      "name": "Krittika",
+      "lord": "Sun"
+    },
+    {
+      "num": 4,
+      "name": "Rohini",
+      "lord": "Moon"
+    },
+    {
+      "num": 5,
+      "name": "Mrigashira",
+      "lord": "Mars"
+    },
+    {
+      "num": 6,
+      "name": "Ardra",
+      "lord": "Rahu"
+    },
+    {
+      "num": 7,
+      "name": "Punarvasu",
+      "lord": "Jupiter"
+    },
+    {
+      "num": 8,
+      "name": "Pushya",
+      "lord": "Saturn"
+    },
+    {
+      "num": 9,
+      "name": "Ashlesha",
+      "lord": "Mercury"
+    },
+    {
+      "num": 10,
+      "name": "Magha",
+      "lord": "Ketu"
+    },
+    {
+      "num": 11,
+      "name": "Purva Phalguni",
+      "lord": "Venus"
+    },
+    {
+      "num": 12,
+      "name": "Uttara Phalguni",
+      "lord": "Sun"
+    },
+    {
+      "num": 13,
+      "name": "Hasta",
+      "lord": "Moon"
+    },
+    {
+      "num": 14,
+      "name": "Chitra",
+      "lord": "Mars"
+    },
+    {
+      "num": 15,
+      "name": "Swati",
+      "lord": "Rahu"
+    },
+    {
+      "num": 16,
+      "name": "Vishakha",
+      "lord": "Jupiter"
+    },
+    {
+      "num": 17,
+      "name": "Anuradha",
+      "lord": "Saturn"
+    },
+    {
+      "num": 18,
+      "name": "Jyeshtha",
+      "lord": "Mercury"
+    },
+    {
+      "num": 19,
+      "name": "Mula",
+      "lord": "Ketu"
+    },
+    {
+      "num": 20,
+      "name": "Purva Ashadha",
+      "lord": "Venus"
+    },
+    {
+      "num": 21,
+      "name": "Uttara Ashadha",
+      "lord": "Sun"
+    },
+    {
+      "num": 22,
+      "name": "Shravana",
+      "lord": "Moon"
+    },
+    {
+      "num": 23,
+      "name": "Dhanishta",
+      "lord": "Mars"
+    },
+    {
+      "num": 24,
+      "name": "Shatabhisha",
+      "lord": "Rahu"
+    },
+    {
+      "num": 25,
+      "name": "Purva Bhadrapada",
+      "lord": "Jupiter"
+    },
+    {
+      "num": 26,
+      "name": "Uttara Bhadrapada",
+      "lord": "Saturn"
+    },
+    {
+      "num": 27,
+      "name": "Revati",
+      "lord": "Mercury"
+    }
+  ]
+}

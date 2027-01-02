@@ -1,0 +1,175 @@
+/* Astro Taro Life - Interactive Tools Hub UI */
+import { calculateLifePath, calculateKundali, drawTarotCards } from './atl-tools-engine.js';
+
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+
+async function loadJSON(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`Failed to load ${path}`);
+  return res.json();
+}
+
+function renderNorthIndianSVG(houses) {
+  const coords = [
+    [200, 95], [100, 48], [48, 100], [95, 200],
+    [48, 300], [100, 352], [200, 305], [300, 352],
+    [352, 300], [305, 200], [352, 100], [300, 48]
+  ];
+  const labels = houses.map((h, i) => {
+    const [x, y] = coords[i];
+    const pText = h.planets.length ? h.planets.join(' ') : '';
+    return `<text x="${x}" y="${y}" text-anchor="middle" fill="#d9b877" font-size="11" font-family="Source Sans 3, sans-serif">H${h.house}</text>
+            <text x="${x}" y="${y + 14}" text-anchor="middle" fill="#f3ece0" font-size="10">${pText}</text>`;
+  }).join('');
+
+  return `<svg viewBox="0 0 400 400" style="width:100%;max-width:360px;display:block;margin:0 auto;background:#0b1f21;border:1px solid #d9b877;border-radius:8px;">
+    <rect x="10" y="10" width="380" height="380" fill="none" stroke="#d9b877" stroke-width="1.5"/>
+    <polygon points="200,10 390,200 200,390 10,200" fill="none" stroke="#d9b877" stroke-width="1.5"/>
+    <line x1="10" y1="10" x2="390" y2="390" stroke="#d9b877" stroke-width="1"/>
+    <line x1="390" y1="10" x2="10" y2="390" stroke="#d9b877" stroke-width="1"/>
+    ${labels}
+  </svg>`;
+}
+
+async function init() {
+  // Tab switching
+  $$('.atl-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $$('.atl-tab').forEach((b) => b.classList.remove('is-active'));
+      $$('.atl-panel').forEach((p) => p.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      $(`#${btn.dataset.tab}`).classList.add('is-active');
+    });
+  });
+
+  // 1. Jyotish: Cities + Kundali + Reference Library
+  try {
+    const [cities, refData] = await Promise.all([
+      loadJSON('/assets/data/indian_cities.json'),
+      loadJSON('/assets/data/jyotish_reference.json')
+    ]);
+    const citySel = $('#kCity');
+    citySel.innerHTML = cities.map((c, i) => `<option value="${i}">${c.city}, ${c.state}</option>`).join('');
+
+    $('#kForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const c = cities[Number(citySel.value)] || cities[0];
+      const res = calculateKundali({
+        name: $('#kName').value || 'Seeker',
+        date: $('#kDate').value,
+        time: $('#kTime').value,
+        lat: c.lat,
+        lon: c.lon,
+        tz: c.tz
+      });
+      $('#kOutput').innerHTML = `
+        <div class="atl-grid-2">
+          <div class="atl-card-box">${renderNorthIndianSVG(res.houses)}</div>
+          <div class="atl-card-box">
+            <h3>Core Details — ${res.name}</h3>
+            <p><strong>Lagna (Ascendant):</strong> ${res.lagna.sign} (${res.lagna.deg}°)</p>
+            <p><strong>Moon Sign (Rashi):</strong> ${res.moon.sign} (${res.moon.deg}°)</p>
+            <p><strong>Sun Sign:</strong> ${res.sun.sign} (${res.sun.deg}°)</p>
+            <p><strong>Nakshatra:</strong> ${res.nakshatra.name} (Pada ${res.nakshatra.pada}, Lord: ${res.nakshatra.lord})</p>
+            <h4 style="color:#d9b877;margin-top:16px;">Vimshottari Mahadasha Timeline</h4>
+            <ul style="padding-left:18px;margin:0;">
+              ${res.dashas.map((d) => `<li><strong>${d.lord}</strong>: ${d.startYear} – ${d.endYear} (${d.years} yrs)</li>`).join('')}
+            </ul>
+          </div>
+        </div>`;
+    });
+
+    const renderRef = (kind) => {
+      const items = refData[kind] || [];
+      $('#jRefGrid').innerHTML = items.map((item) => `
+        <div class="atl-card-box">
+          <strong>${item.num ? item.num + '. ' : ''}${item.name}</strong>
+          <p style="margin:6px 0 0;font-size:0.9rem;opacity:0.9;">${item.domain || item.nature || ('Lord: ' + item.lord)}</p>
+        </div>`).join('');
+    };
+    renderRef('bhavas');
+    $$('.atl-ref-btn').forEach((b) => b.addEventListener('click', () => {
+      $$('.atl-ref-btn').forEach((x) => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+      renderRef(b.dataset.ref);
+    }));
+  } catch (err) {
+    $('#kOutput').innerHTML = `<p style="color:#d9b877;">Unable to load Jyotish data. Please refresh.</p>`;
+  }
+
+  // 2. Vastu Compass & Checklist
+  try {
+    const vastu = await loadJSON('/assets/data/vastu_directions.json');
+    const byDir = Object.fromEntries(vastu.map((v) => [v.dir, v]));
+    const showDir = (dir) => {
+      const d = byDir[dir];
+      if (!d) return;
+      $('#vDetail').innerHTML = `
+        <h3>${d.dir} — ${d.sanskrit}</h3>
+        <p><strong>Element:</strong> ${d.element} &bull; <strong>Deity:</strong> ${d.deity}</p>
+        <p><strong>Ideal Placement:</strong> ${d.ideal}</p>
+        <p><strong>Practical Tip:</strong> ${d.tip}</p>`;
+    };
+    showDir('NE');
+    $$('.atl-dir-btn').forEach((b) => b.addEventListener('click', () => {
+      $$('.atl-dir-btn').forEach((x) => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+      showDir(b.dataset.dir);
+    }));
+
+    const saved = JSON.parse(localStorage.getItem('atl_vastu_checklist') || '{}');
+    $$('.atl-vastu-check').forEach((cb) => {
+      cb.checked = !!saved[cb.dataset.key];
+      cb.addEventListener('change', () => {
+        saved[cb.dataset.key] = cb.checked;
+        localStorage.setItem('atl_vastu_checklist', JSON.stringify(saved));
+      });
+    });
+  } catch (err) {
+    $('#vDetail').innerHTML = `<p style="color:#d9b877;">Unable to load Vastu data.</p>`;
+  }
+
+  // 3. Tarot Reader & Life Path Calculator
+  try {
+    const deck = await loadJSON('/assets/data/tarot_deck.json');
+    $('#tShuffleBtn').addEventListener('click', () => {
+      const count = Number($('#tMode').value) || 1;
+      const fan = $('#tFan');
+      fan.innerHTML = Array.from({ length: 7 }, (_, i) => `<button type="button" class="atl-tarot-pick" data-idx="${i}">✦</button>`).join('');
+      $$('.atl-tarot-pick', fan).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const drawn = drawTarotCards(deck, count);
+          const labels = count === 3 ? ['Past', 'Present', 'Future'] : ['Guidance'];
+          $('#tResults').innerHTML = drawn.map((c, i) => `
+            <div class="atl-flip-card">
+              <span class="atl-badge">${labels[i] || 'Card'} &bull; ${c.isReversed ? 'Reversed' : 'Upright'}</span>
+              <h4>${c.name}</h4>
+              <p><strong>Meaning:</strong> ${c.isReversed ? c.reversed : c.upright}</p>
+              ${count === 1 && $('#tMode').selectedOptions[0].text.includes('Yes/No') ? `<p><strong>Oracle:</strong> ${c.yesNo}</p>` : ''}
+              <p style="font-style:italic;margin-bottom:0;">“${c.prompt}”</p>
+            </div>`).join('');
+        });
+      });
+    });
+  } catch (err) {
+    $('#tResults').innerHTML = `<p style="color:#d9b877;">Unable to load Tarot deck.</p>`;
+  }
+
+  $('#lpForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    try {
+      const res = calculateLifePath($('#lpDate').value);
+      $('#lpOutput').innerHTML = `
+        <div class="atl-flip-card" style="margin-top:16px;">
+          <span class="atl-badge">Life Path ${res.number}</span>
+          <h4>${res.card}</h4>
+          <p style="margin-bottom:0;"><strong>Strengths:</strong> ${res.strengths}</p>
+        </div>`;
+    } catch (err) {
+      $('#lpOutput').innerHTML = `<p style="color:#d9b877;">Please enter a valid Date of Birth.</p>`;
+    }
+  });
+}
+
+init();

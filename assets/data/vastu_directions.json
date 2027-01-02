@@ -1,0 +1,66 @@
+[
+  {
+    "dir": "N",
+    "sanskrit": "Uttara",
+    "element": "Water",
+    "deity": "Kubera",
+    "ideal": "Living room, treasury, study",
+    "tip": "Keep open, bright, and clutter-free for steady flow."
+  },
+  {
+    "dir": "NE",
+    "sanskrit": "Ishanya",
+    "element": "Water / Ether",
+    "deity": "Shiva (Ishana)",
+    "ideal": "Prayer room (Puja), meditation, study",
+    "tip": "Most sacred zone; avoid heavy storage or kitchen here."
+  },
+  {
+    "dir": "E",
+    "sanskrit": "Purva",
+    "element": "Air / Sun",
+    "deity": "Indra",
+    "ideal": "Main entrance, morning study, veranda",
+    "tip": "Allow morning sunlight to enter freely."
+  },
+  {
+    "dir": "SE",
+    "sanskrit": "Agneya (Agni)",
+    "element": "Fire",
+    "deity": "Agni",
+    "ideal": "Kitchen, electrical panels",
+    "tip": "Cook facing East; keep water sources away from fire."
+  },
+  {
+    "dir": "S",
+    "sanskrit": "Dakshina",
+    "element": "Earth / Fire",
+    "deity": "Yama",
+    "ideal": "Bedroom, heavy storage",
+    "tip": "Higher walls and fewer openings bring stability."
+  },
+  {
+    "dir": "SW",
+    "sanskrit": "Nairutya",
+    "element": "Earth",
+    "deity": "Nirrti",
+    "ideal": "Master bedroom, safe, heavy furniture",
+    "tip": "Anchor this corner; avoid underground water tanks."
+  },
+  {
+    "dir": "W",
+    "sanskrit": "Paschima",
+    "element": "Space / Air",
+    "deity": "Varuna",
+    "ideal": "Dining room, children's study",
+    "tip": "Balanced ventilation supports calm evening rest."
+  },
+  {
+    "dir": "NW",
+    "sanskrit": "Vayavya",
+    "element": "Air",
+    "deity": "Vayu",
+    "ideal": "Guest room, movement, finished goods",
+    "tip": "Ideal for guests and dynamic activity."
+  }
+]
